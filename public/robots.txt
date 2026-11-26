@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://domainbisnisanda.com/sitemap-index.xml

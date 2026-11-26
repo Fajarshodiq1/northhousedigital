@@ -1,0 +1,181 @@
+---
+import { ArrowLeft, ArrowRight, MessageSquareText } from "@lucide/astro";
+import { getCollection, render } from "astro:content";
+import MainLayout from "../../layouts/MainLayout.astro";
+
+export async function getStaticPaths() {
+  const items = (await getCollection("portofolio")).sort((a, b) =>
+    a.data.title.localeCompare(b.data.title, "id"),
+  );
+
+  return items.map((item, i) => ({
+    params: { slug: item.id },
+    props: {
+      item,
+      next: items.length > 1 ? items[(i + 1) % items.length] : null,
+    },
+  }));
+}
+
+const { item, next } = Astro.props;
+const { Content } = await render(item);
+
+const meta = [
+  { label: "Kategori", value: item.data.category },
+  { label: "Klien", value: item.data.client },
+  { label: "Tahun", value: item.data.year || "2026" },
+].filter((m) => m.value);
+
+// Gaya untuk isi markdown/MDX tanpa plugin typography
+const prose = [
+  "text-[0.95rem] leading-relaxed text-slate-600 sm:text-base",
+  "[&>*+*]:mt-5",
+  "[&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:leading-snug [&_h2]:tracking-tight [&_h2]:text-[#111]",
+  "[&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#111]",
+  "[&_strong]:font-semibold [&_strong]:text-[#111]",
+  "[&_a]:font-medium [&_a]:text-violet-700 [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-violet-900",
+  "[&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5",
+  "[&_li::marker]:text-violet-500",
+  "[&_blockquote]:rounded-2xl [&_blockquote]:border-l-4 [&_blockquote]:border-violet-500 [&_blockquote]:bg-[#fdeee9] [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:text-[#222]",
+  "[&_img]:rounded-2xl [&_img]:ring-1 [&_img]:ring-slate-200",
+  "[&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-sm",
+  "[&_hr]:my-10 [&_hr]:border-slate-200",
+].join(" ");
+---
+
+<MainLayout
+  title={`${item.data.title} | Portofolio BrandAnda`}
+  description={item.data.description}
+>
+  <article class="relative overflow-hidden bg-[#fdfbf9]">
+    <div class="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-6 sm:pt-12 lg:pt-16">
+      <!-- Kembali -->
+      <a
+        href="/portofolio/"
+        class="inline-flex items-center gap-2 rounded-full bg-[#fdeee9] py-2 pl-3 pr-4 text-sm font-medium text-[#222] transition hover:bg-[#fbe3db] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+      >
+        <ArrowLeft class="size-4" aria-hidden="true" />
+        <span>Kembali ke Portofolio</span>
+      </a>
+
+      <!-- Header -->
+      <header class="mt-8 max-w-3xl">
+        <p class="inline-flex items-center gap-2 rounded-full bg-violet-600 py-1 pl-1 pr-3 text-xs font-semibold tracking-wider text-white">
+          <span
+            class="grid size-6 place-items-center rounded-full bg-white text-violet-600"
+            aria-hidden="true"
+          >
+            <MessageSquareText class="size-3.5" aria-hidden="true" />
+          </span>
+          <span>Studi Kasus</span>
+        </p>
+
+        <h1 class="mt-5 text-[clamp(2rem,6vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-[#111]">
+          {item.data.title}
+        </h1>
+
+        {item.data.description && (
+          <p class="mt-5 max-w-2xl text-base font-light leading-relaxed text-slate-500">
+            {item.data.description}
+          </p>
+        )}
+      </header>
+
+      <!-- Gambar utama -->
+      {item.data.image && (
+        <figure class="mt-10 overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-3 shadow-[0_16px_36px_-24px_rgba(0,0,0,.12)] sm:mt-12 sm:p-4">
+          <div class="overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200/80">
+            <div
+              class="flex items-center gap-1.5 bg-white px-4 py-3"
+              aria-hidden="true"
+            >
+              <span class="size-2.5 rounded-full bg-[#f4a9c4]" />
+              <span class="size-2.5 rounded-full bg-[#fdeee9] ring-1 ring-[#f4a9c4]/40" />
+              <span class="size-2.5 rounded-full bg-violet-200" />
+            </div>
+            <img
+              src={item.data.image}
+              alt={item.data.imageAlt || item.data.title}
+              class="h-auto w-full"
+            />
+          </div>
+        </figure>
+      )}
+
+      <!-- Isi + info proyek -->
+      <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_300px] lg:gap-14">
+        <div class:list={["min-w-0 max-w-3xl", prose]}>
+          <Content />
+        </div>
+
+        {meta.length > 0 && (
+          <aside
+            aria-label="Informasi proyek"
+            class="h-fit rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_16px_36px_-24px_rgba(0,0,0,.12)] lg:sticky lg:top-24"
+          >
+            <h2 class="text-base font-semibold text-[#111]">
+              Informasi proyek
+            </h2>
+            <dl class="mt-4 divide-y divide-slate-100">
+              {meta.map((m) => (
+                <div class="py-3 first:pt-0 last:pb-0">
+                  <dt class="text-xs text-slate-500">{m.label}</dt>
+                  <dd class="mt-1 text-sm font-medium text-[#111]">
+                    {m.label === "Kategori" ? (
+                      <span class="inline-block rounded-full bg-[#fdeee9] px-3 py-1 text-xs">
+                        {m.value}
+                      </span>
+                    ) : (
+                      m.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        )}
+      </div>
+
+      <!-- Proyek berikutnya -->
+      {next && (
+        <a
+          href={`/portofolio/${next.id}/`}
+          class="group mt-16 flex items-center justify-between gap-6 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_16px_36px_-24px_rgba(0,0,0,.12)] transition hover:border-violet-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600 sm:p-8"
+        >
+          <div class="min-w-0">
+            <p class="text-xs text-slate-500">Proyek berikutnya</p>
+            <h2 class="mt-1 truncate text-xl font-semibold text-[#111] transition group-hover:text-violet-700 sm:text-2xl">
+              {next.data.title}
+            </h2>
+          </div>
+          <span
+            aria-hidden="true"
+            class="grid size-10 shrink-0 place-items-center rounded-full bg-violet-600 text-white transition group-hover:brightness-110"
+          >
+            <ArrowRight class="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+          </span>
+        </a>
+      )}
+
+      <!-- CTA -->
+      <aside class="mt-8 flex flex-col gap-6 rounded-3xl bg-[#151515] px-6 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+        <div class="max-w-xl">
+          <h2 class="text-2xl font-semibold text-white sm:text-3xl">
+            Ingin hasil seperti ini untuk bisnis Anda?
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">
+            Ceritakan kebutuhan Anda. Kami bantu tentukan solusi yang paling
+            sesuai.
+          </p>
+        </div>
+        <a
+          href="/kontak"
+          class="inline-flex w-full shrink-0 items-center justify-between gap-3 rounded-full bg-primary-gradient py-3.5 pl-6 pr-4 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(109,40,217,.6)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:justify-start"
+        >
+          <span>Mulai Sekarang</span>
+          <ArrowRight class="size-4" aria-hidden="true" />
+        </a>
+      </aside>
+    </div>
+  </article>
+</MainLayout>

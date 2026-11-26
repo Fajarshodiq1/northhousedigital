@@ -1,0 +1,96 @@
+---
+import { CircleQuestionMark, Plus } from "@lucide/astro";
+
+const questions = [
+  {
+    question: "Layanan apa saja yang bisa dibuat?",
+    answer:
+      "Kami membuat landing page, website company profile, toko online, serta sistem seperti automation, ERP, CRM, dan sistem informasi khusus.",
+  },
+  {
+    question: "Bagaimana cara mengetahui biaya proyek?",
+    answer:
+      "Biaya disesuaikan dengan kebutuhan, fitur, dan ruang lingkup proyek. Kami akan membahas kebutuhan Anda terlebih dahulu sebelum memberikan penawaran.",
+  },
+  {
+    question: "Berapa lama proses pengerjaan website?",
+    answer:
+      "Durasi bergantung pada ruang lingkup dan kesiapan materi. Jadwal dan tahapan pengerjaan akan disepakati setelah kebutuhan proyek dipetakan.",
+  },
+  {
+    question: "Apakah saya bisa melihat desain sebelum website dibuat?",
+    answer:
+      "Ya. Desain dan prototipe akan ditinjau bersama Anda sebelum tahap pengembangan dimulai.",
+  },
+  {
+    question: "Apakah website bisa dibuka melalui ponsel?",
+    answer:
+      "Website dirancang responsif agar tampil dan berfungsi dengan baik di berbagai ukuran layar, termasuk ponsel dan tablet.",
+  },
+  {
+    question: "Bagaimana memulai konsultasi?",
+    answer:
+      "Hubungi kami melalui halaman kontak. Ceritakan tujuan dan kebutuhan bisnis Anda, lalu kami bantu menentukan langkah berikutnya.",
+  },
+];
+---
+
+<section
+  aria-labelledby="faq-heading"
+  class="bg-[#fdfbf9] py-16 sm:py-20 lg:py-28"
+>
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <header>
+      <p class="inline-flex items-center gap-2 rounded-full bg-[#fdeee9] py-1 pl-1 pr-3 text-xs font-medium text-[#222]">
+        <span
+          aria-hidden="true"
+          class="grid size-6 place-items-center rounded-full bg-violet-600 text-white"
+        >
+          <CircleQuestionMark class="size-4" aria-hidden="true" />
+        </span>
+        <span>FAQ</span>
+      </p>
+      <h2
+        id="faq-heading"
+        class="mt-5 max-w-lg text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-[#111]"
+      >
+        Pertanyaan yang Sering Ditanyakan
+      </h2>
+      <p class="mt-5 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
+        Belum menemukan jawaban yang Anda cari? Ceritakan kebutuhan proyek Anda
+        dan kami akan membantu.
+      </p>
+      <a
+        href="/kontak"
+        class="mt-6 inline-flex items-center gap-3 rounded-full bg-primary-gradient py-3.5 pl-6 pr-4 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(109,40,217,.6)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+      >
+        Hubungi Kami
+      </a>
+    </header>
+
+    <div class="border-t border-[#e9e1dc]">
+      {questions.map((item, index) => (
+        <details
+          name="faq"
+          open={index === 0}
+          class="group border-b border-[#e9e1dc]"
+        >
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-[#111] marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 [&::-webkit-details-marker]:hidden sm:py-6">
+            <h3 class="text-base font-medium leading-snug sm:text-lg">
+              {item.question}
+            </h3>
+            <span
+              aria-hidden="true"
+              class="grid size-8 shrink-0 place-items-center rounded-full bg-white text-violet-600 transition-transform group-open:rotate-45"
+            >
+              <Plus class="size-4" />
+            </span>
+          </summary>
+          <p class="max-w-2xl pb-6 pr-10 text-sm leading-relaxed text-slate-600">
+            {item.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

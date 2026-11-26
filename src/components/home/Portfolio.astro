@@ -1,0 +1,133 @@
+---
+import { ArrowRight, MessageSquareText } from "@lucide/astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("portofolio")).slice(0, 4);
+const left = projects.filter((_, index) => index % 2 === 0);
+const right = projects.filter((_, index) => index % 2 === 1);
+---
+
+<section
+  aria-labelledby="portfolio-heading"
+  class="bg-white py-16 sm:py-20 lg:py-28"
+>
+  <div class="mx-auto max-w-7xl px-5 sm:px-6">
+    <div class="grid gap-x-10 gap-y-12 lg:grid-cols-2 lg:gap-x-14">
+      <!-- KIRI -->
+      <div class="flex flex-col gap-12 lg:gap-14">
+        <header>
+          <p class="inline-flex items-center gap-2 rounded-full bg-[#fdeee9] py-1 pl-1 pr-3 text-xs font-medium text-[#222]">
+            <span
+              class="grid size-6 place-items-center rounded-full bg-violet-600 text-white"
+              aria-hidden="true"
+            >
+              <MessageSquareText class="size-3.5" aria-hidden="true" />
+            </span>
+            <span>Portofolio</span>
+          </p>
+          <h2
+            id="portfolio-heading"
+            class="mt-5 max-w-md text-[clamp(2rem,7vw,3.25rem)] font-semibold leading-[1.1] tracking-tight text-[#111]"
+          >
+            Lihat Hasil Karya Terbaru Kami
+          </h2>
+        </header>
+
+        {left.map((p) => (
+          <article class="group">
+            <a
+              href={`/portofolio/${p.id}/`}
+              class="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600"
+            >
+              <figure class="relative m-0 flex aspect-[5/4] items-center justify-center overflow-hidden rounded-3xl bg-slate-100 p-4 ring-1 ring-slate-200/80 sm:p-6">
+                {p.data.image ? (
+                  <img
+                    src={p.data.image}
+                    alt={p.data.imageAlt || p.data.title}
+                    loading="lazy"
+                    class="max-h-full max-w-full rounded-xl object-contain shadow-sm transition duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : null}
+              </figure>
+              <p class="mt-4 flex items-center gap-4 text-xs text-slate-500">
+                <span class="flex items-center gap-1.5">
+                  <span
+                    class="size-1 rounded-full bg-slate-400"
+                    aria-hidden="true"
+                  />
+                  {p.data.year || "2026"}
+                </span>
+                <span class="flex items-center gap-1.5">
+                  <span
+                    class="size-1 rounded-full bg-slate-400"
+                    aria-hidden="true"
+                  />
+                  {p.data.client}
+                </span>
+              </p>
+              <h3 class="mt-2 max-w-md text-xl font-medium leading-snug text-[#111] sm:text-[22px]">
+                {p.data.title}
+              </h3>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <!-- KANAN -->
+      <div class="flex flex-col gap-12 lg:gap-14">
+        {right.map((p) => (
+          <article class="group">
+            <a
+              href={`/portofolio/${p.id}/`}
+              class="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600"
+            >
+              <figure class="relative m-0 flex aspect-[5/4] items-center justify-center overflow-hidden rounded-3xl bg-slate-100 p-4 ring-1 ring-slate-200/80 sm:p-6">
+                {p.data.image ? (
+                  <img
+                    src={p.data.image}
+                    alt={p.data.imageAlt || p.data.title}
+                    loading="lazy"
+                    class="max-h-full max-w-full rounded-xl object-contain shadow-sm transition duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : null}
+              </figure>
+              <p class="mt-4 flex items-center gap-4 text-xs text-slate-500">
+                <span class="flex items-center gap-1.5">
+                  <span
+                    class="size-1 rounded-full bg-slate-400"
+                    aria-hidden="true"
+                  />
+                  {p.data.year || "2026"}
+                </span>
+                <span class="flex items-center gap-1.5">
+                  <span
+                    class="size-1 rounded-full bg-slate-400"
+                    aria-hidden="true"
+                  />
+                  {p.data.client}
+                </span>
+              </p>
+              <h3 class="mt-2 max-w-md text-xl font-medium leading-snug text-[#111] sm:text-[22px]">
+                {p.data.title}
+              </h3>
+            </a>
+          </article>
+        ))}
+
+        <div class="lg:pl-[22%]">
+          <p class="max-w-xs text-sm leading-relaxed text-slate-600">
+            Kami membangun solusi web nyata yang cocok untuk proyek kecil hingga
+            besar, disesuaikan dengan kebutuhan bisnis Anda.
+          </p>
+          <a
+            href="/portofolio"
+            class="mt-5 inline-flex items-center gap-3 rounded-full bg-primary-gradient py-3.5 pl-6 pr-4 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(109,40,217,.6)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+          >
+            <span>Lihat Semua Proyek</span>
+            <ArrowRight class="size-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,223 @@
+---
+import {
+  ArrowRight,
+  MessageSquareText,
+  Play,
+  ShieldCheck,
+} from "@lucide/astro";
+const bars = [70, 35, 85, 50, 40];
+---
+
+<section
+  aria-labelledby="hero-heading"
+  class="hero relative overflow-hidden bg-[#fdfbf9]"
+>
+  <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-8 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pt-20">
+    <!-- KIRI: Konten Utama -->
+    <header>
+      <p class="inline-flex items-center gap-2 rounded-full bg-[#fdeee9] py-1 pl-1 pr-3 text-xs font-medium text-[#222]">
+        <span
+          class="grid size-6 place-items-center rounded-full bg-violet-600 text-white"
+          aria-hidden="true"
+        >
+          <MessageSquareText class="size-3.5" aria-hidden="true" />
+        </span>
+        <span>Built for Business Growth 🤝</span>
+      </p>
+      <h1
+        id="hero-heading"
+        class="mt-5 text-[clamp(2.25rem,9.5vw,4.5rem)] font-semibold leading-[1.08] tracking-tight text-[#111] sm:mt-6 sm:leading-[1.05]"
+      >
+        Solusi Website <br />
+        <span class="relative inline-block">
+          Terbaik Untuk
+          <svg
+            class="absolute -bottom-2 left-0 w-full"
+            viewBox="0 0 300 12"
+            preserveAspectRatio="none"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 8 C 70 2, 200 2, 298 7"
+              stroke="#f4a9c4"
+              stroke-width="2"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+        </span>
+        <br />
+        Bisnis Anda
+      </h1>
+
+      <p class="mt-6 max-w-sm text-sm leading-relaxed text-slate-600 sm:hidden">
+        Kami membuat desain web yang memikat dan tepat sasaran untuk target
+        pasar bisnis Anda.
+      </p>
+
+      <nav
+        aria-label="Aksi utama"
+        class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center"
+      >
+        <a
+          href="/kontak"
+          class="inline-flex w-full items-center justify-between gap-3 rounded-full bg-primary-gradient py-3.5 pl-6 pr-4 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(109,40,217,.6)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto sm:justify-start"
+        >
+          <span>Mulai Sekarang</span>
+          <ArrowRight class="size-4" aria-hidden="true" />
+        </a>
+        <a
+          href="/portofolio"
+          class="inline-flex w-full items-center justify-between gap-3 rounded-full bg-[#fdeee9] py-3.5 pl-6 pr-4 text-sm font-medium text-[#222] transition hover:bg-[#fbe3db] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 sm:w-auto sm:justify-start"
+        >
+          <span>Lihat Portofolio</span>
+          <ArrowRight class="size-4" aria-hidden="true" />
+        </a>
+      </nav>
+
+      <p class="mt-9 hidden max-w-lg font-light text-sm leading-relaxed text-slate-500 sm:block">
+        Kami membuat desain web yang memikat dan tepat sasaran untuk target
+        pasar bisnis Anda.
+      </p>
+    </header>
+
+    <!-- KANAN: Kolase Visual -->
+    <aside
+      aria-label="Sorotan layanan dan statistik"
+      class="mx-auto w-full max-w-[540px] lg:mx-0"
+    >
+      <div class="relative mx-auto h-[380px] w-full max-w-[360px] sm:h-[440px] sm:max-w-[500px]">
+        <!-- Dekorasi panah melengkung -->
+        <svg
+          class="absolute -top-2 left-[110px] w-[70px] text-pink-400 sm:left-[150px] sm:w-[90px]"
+          viewBox="0 0 90 50"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M85 30 C 70 4, 30 2, 8 26"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          ></path>
+          <path
+            d="M8 26 l9 -1 M8 26 l2 -9"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+
+        <!-- Kartu statistik -->
+        <article
+          aria-label="Statistik performa 99 persen"
+          class="absolute left-0 top-10 z-10 h-[150px] w-[132px] rounded-3xl bg-[#151515] p-3.5 text-white shadow-xl transition hover:scale-105 sm:h-[165px] sm:w-[150px] sm:p-4"
+        >
+          <p class="text-4xl font-medium leading-none">
+            99<span class="align-top text-lg">%</span>
+          </p>
+          <p class="mt-3 text-[9px] leading-snug text-white/50 sm:text-[8px]">
+            Pantau dan analisis
+            <br />
+            laporan bisnis Anda.
+          </p>
+          <div
+            role="img"
+            aria-label="Grafik batang performa laporan bisnis"
+            class="mt-3 flex h-[50px] items-end justify-between gap-1.5 sm:mt-4 sm:h-[58px]"
+          >
+            {bars.map((h) => (
+              <div class="relative h-full w-full rounded-full bg-white/10">
+                <div
+                  class="absolute bottom-0 w-full rounded-full bg-gradient-to-b from-violet-500 to-violet-600"
+                  style={`height:${h}%`}
+                ></div>
+              </div>
+            ))}
+          </div>
+        </article>
+
+        <!-- Thumbnail tanaman (dekoratif) -->
+        <figure
+          aria-hidden="true"
+          class="absolute left-[70px] top-0 z-20 m-0 size-[50px] overflow-hidden rounded-xl border-2 border-white bg-gradient-to-br from-emerald-200 to-emerald-600 shadow-md sm:left-[86px] sm:size-[58px]"
+        >
+          <img
+            src="/images/hero-plant.jpg"
+            alt=""
+            class="size-full object-cover"
+            onerror="this.remove()"
+          />
+        </figure>
+
+        <!-- Foto utama -->
+        <figure class="absolute right-0 top-6 m-0 flex h-[260px] w-[min(100%,300px)] flex-col overflow-hidden rounded-[28px] border border-slate-200 bg-white p-2 shadow-2xl ring-1 ring-black/5 sm:h-[345px] sm:w-[400px]">
+          <div
+            aria-hidden="true"
+            class="mb-2 flex h-7 shrink-0 items-center gap-1.5 px-1"
+          >
+            <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
+            <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
+            <span class="size-2.5 rounded-full bg-[#28c840]"></span>
+            <span class="ml-2 flex h-5 min-w-0 flex-1 items-center justify-center rounded-md bg-slate-100 px-2 text-[8px] font-medium text-slate-500 sm:text-[10px]">
+              Sika Sales Management
+            </span>
+          </div>
+          <div class="min-h-0 flex-1 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+            <img
+              src="/images/sikagroup.png"
+              alt="Tampilan dashboard Sika Sales Management"
+              class="size-full object-cover"
+              onerror="this.remove()"
+            />
+          </div>
+        </figure>
+
+        <!-- Kartu kualitas -->
+        <article class="absolute bottom-4 left-[24px] z-20 h-[112px] w-[140px] rounded-3xl bg-white p-3.5 shadow-[0_20px_40px_-12px_rgba(0,0,0,.18)] transition hover:scale-105 sm:bottom-6 sm:left-[70px] sm:h-[130px] sm:w-[160px] sm:p-4">
+          <span class="text-[9px] text-slate-500" aria-hidden="true">
+            01
+          </span>
+          <span
+            aria-hidden="true"
+            class="absolute right-3.5 top-3.5 grid size-10 place-items-center rounded-full bg-emerald-500 text-white sm:right-4 sm:top-4 sm:size-11"
+          >
+            <ShieldCheck class="size-5" />
+          </span>
+          <h2 class="absolute bottom-3.5 left-3.5 text-base font-medium leading-tight text-[#111] sm:bottom-4 sm:left-4 sm:text-lg">
+            Kualitas
+            <br />
+            Terjamin
+          </h2>
+        </article>
+
+        <!-- Tombol cara kerja -->
+        <a
+          href="#cara-kerja"
+          class="absolute bottom-[40px] right-0 z-20 flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-xs font-medium text-slate-800 shadow-lg transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600 sm:bottom-[56px] sm:gap-2.5 sm:py-2 sm:pl-2 sm:pr-5"
+        >
+          <span
+            aria-hidden="true"
+            class="grid size-8 place-items-center rounded-full bg-violet-600 text-white sm:size-9"
+          >
+            <Play class="size-3.5" fill="currentColor" />
+          </span>
+          <span>Cara kerja kami</span>
+        </a>
+
+        <!-- Dekorasi percikan -->
+        <svg
+          class="absolute bottom-0 left-4 w-14 text-pink-300 sm:bottom-1 sm:left-8 sm:w-20"
+          viewBox="0 0 48 48"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 14 14 18M20 4l4 10M10 40l8-12M30 44l-2-10"></path>
+        </svg>
+      </div>
+    </aside>
+  </div>
+</section>

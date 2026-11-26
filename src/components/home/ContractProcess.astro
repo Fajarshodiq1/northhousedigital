@@ -1,0 +1,115 @@
+---
+const steps = [
+  {
+    title: "Diskusi kebutuhan",
+    description:
+      "Kita bahas tujuan, fitur, materi, dan kebutuhan teknis proyek bersama.",
+  },
+  {
+    title: "Penawaran dan ruang lingkup",
+    description:
+      "Kami susun rincian pekerjaan, hasil yang diserahkan, jadwal, biaya, serta tahapan pembayaran untuk ditinjau bersama.",
+  },
+  {
+    title: "Persetujuan dan kontrak",
+    description:
+      "Kedua pihak meninjau dan menyepakati dokumen kerja sama. Perubahan ruang lingkup dibicarakan dan dicatat sebelum dikerjakan.",
+  },
+  {
+    title: "Pengerjaan dengan komitmen bersama",
+    description:
+      "Proyek berjalan sesuai tahapan yang disepakati. Kami memberi kabar progres; klien menyiapkan materi, akses, dan umpan balik sesuai jadwal.",
+  },
+  {
+    title: "Pemeriksaan dan serah terima",
+    description:
+      "Hasil ditinjau bersama, lalu diserahterimakan sesuai ruang lingkup dan ketentuan pendampingan dalam kesepakatan.",
+  },
+];
+
+const commitments = [
+  {
+    party: "Dari kami",
+    text: "Menjaga pekerjaan tetap sesuai kesepakatan dan memberi pembaruan progres secara berkala.",
+    card: "bg-[#151515] text-white",
+    dot: "bg-violet-500",
+    body: "text-white/60",
+  },
+  {
+    party: "Dari klien",
+    text: "Menyediakan materi, akses, persetujuan, dan pembayaran sesuai jadwal yang telah disetujui.",
+    card: "bg-[#fdeee9] text-[#111]",
+    dot: "bg-violet-600",
+    body: "text-slate-600",
+  },
+];
+---
+
+<section
+  aria-labelledby="agreement-heading"
+  class="bg-[#fdfbf9] py-20 text-[#111] sm:py-28 lg:py-32"
+>
+  <div class="mx-auto max-w-7xl px-5">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+      <header class="lg:sticky lg:top-24 lg:self-start">
+        <h2
+          id="agreement-heading"
+          class="text-balance text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.1] tracking-tight"
+        >
+          Semua disepakati secara tertulis sebelum pengerjaan dimulai.
+        </h2>
+        <p class="mt-6 max-w-md text-sm font-light leading-relaxed text-slate-500 sm:text-base">
+          Ruang lingkup, jadwal, biaya, mekanisme pembayaran, dan tanggung jawab
+          masing-masing pihak kita catat bersama, agar tidak ada yang perlu
+          ditebak di tengah jalan.
+        </p>
+      </header>
+
+      <div>
+        <ol class="border-t border-[#111]">
+          {steps.map((step, index) => (
+            <li class="grid grid-cols-[3.25rem_1fr] gap-x-4 border-b border-slate-200 py-7 sm:grid-cols-[5.5rem_1fr] sm:py-9">
+              <span
+                aria-hidden="true"
+                class="text-4xl font-light leading-none tabular-nums text-violet-600 sm:text-6xl"
+              >
+                {index + 1}
+              </span>
+              <div>
+                <h3 class="text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
+                  <span class="sr-only">Langkah {index + 1}: </span>
+                  {step.title}
+                </h3>
+                <p class="mt-2 max-w-prose text-sm leading-relaxed text-slate-600 sm:text-[0.95rem]">
+                  {step.description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-12 sm:mt-16">
+          <h3 class="text-lg font-semibold tracking-tight">
+            Komitmen berjalan dua arah
+          </h3>
+          <dl class="mt-5 grid gap-4 sm:grid-cols-2">
+            {commitments.map((item) => (
+              <div class:list={["rounded-3xl p-6", item.card]}>
+                <dt class="flex items-center gap-2 text-sm font-semibold">
+                  <span
+                    aria-hidden="true"
+                    class:list={["size-2 rounded-full", item.dot]}
+                  />
+                  {item.party}
+                </dt>
+                <dd class:list={["mt-3 text-sm leading-relaxed", item.body]}>
+                  {item.text}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

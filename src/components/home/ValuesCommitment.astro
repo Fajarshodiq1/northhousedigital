@@ -1,0 +1,73 @@
+---
+import { Star } from "@lucide/astro";
+
+const values = [
+  {
+    title: "Solusi sesuai kebutuhan",
+    description:
+      "Kami memetakan tujuan dan alur bisnis terlebih dahulu agar fitur yang dibangun punya alasan yang jelas.",
+  },
+  {
+    title: "Ruang lingkup transparan",
+    description:
+      "Fitur, hasil kerja, jadwal, dan biaya dibahas bersama sebelum proyek dimulai.",
+  },
+  {
+    title: "Progres yang terarah",
+    description:
+      "Pekerjaan dibagi dalam tahapan agar kemajuan dan hal yang perlu ditinjau mudah dipantau.",
+  },
+  {
+    title: "Serah terima yang jelas",
+    description:
+      "Hasil pekerjaan dan pendampingan setelah peluncuran mengikuti ruang lingkup yang disepakati.",
+  },
+];
+---
+
+<section
+  aria-labelledby="values-heading"
+  class="bg-white py-16 sm:py-20 lg:py-28"
+>
+  <div class="mx-auto max-w-7xl px-5 sm:px-6">
+    <header class="mx-auto max-w-3xl text-center">
+      <p class="inline-flex items-center gap-2 rounded-full bg-[#fdeee9] py-1 pl-1 pr-3 text-xs font-medium text-[#222]">
+        <span
+          aria-hidden="true"
+          class="grid size-6 place-items-center rounded-full bg-violet-600 text-white"
+        >
+          <Star class="size-3.5" aria-hidden="true" />
+        </span>
+        <span>Nilai & Komitmen</span>
+      </p>
+      <h2
+        id="values-heading"
+        class="mt-5 text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-[#111]"
+      >
+        Kerja sama yang jelas, dari awal hingga serah terima.
+      </h2>
+      <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        Kami berkomitmen pada proses yang terbuka dan hasil kerja yang selaras
+        dengan kebutuhan serta kesepakatan bersama.
+      </p>
+    </header>
+
+    <ul class="mt-10 grid list-none gap-4 p-0 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map((value, index) => (
+        <li>
+          <article class="h-full rounded-2xl border border-slate-200 bg-[#fdfbf9] p-5 sm:p-6">
+            <p class="text-sm font-semibold tracking-widest text-violet-600">
+              {String(index + 1).padStart(2, "0")}
+            </p>
+            <h3 class="mt-5 text-lg font-semibold leading-snug text-[#111]">
+              {value.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {value.description}
+            </p>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,345 @@
+---
+import {
+  ArrowRight,
+  Building,
+  Check,
+  LayoutDashboard,
+  MessageSquareText,
+  Monitor,
+  Zap,
+} from "@lucide/astro";
+import MainLayout from "../layouts/MainLayout.astro";
+
+const services = [
+  {
+    id: "erp-crm",
+    title: "Sistem ERP & CRM",
+    summary:
+      "Sistem terpadu untuk mengelola operasional, stok, keuangan, dan hubungan pelanggan dalam satu tempat, dibuat sesuai alur kerja bisnis Anda.",
+    fit: "Cocok untuk bisnis yang datanya masih tersebar di banyak spreadsheet atau dicatat manual.",
+    price: "Sesuai kebutuhan",
+    priceNote: "Dihitung setelah konsultasi",
+    benefits: [
+      {
+        title: "Data terpusat",
+        text: "Semua tim bekerja dari satu sumber data yang sama.",
+      },
+      {
+        title: "Laporan lebih cepat",
+        text: "Rekap penjualan dan operasional tersaji tanpa susun manual.",
+      },
+      {
+        title: "Lebih sedikit salah catat",
+        text: "Input yang terstruktur mengurangi kesalahan dan data ganda.",
+      },
+      {
+        title: "Pelanggan terpantau",
+        text: "Riwayat pelanggan dan tindak lanjut penjualan tercatat rapi.",
+      },
+      {
+        title: "Hak akses per peran",
+        text: "Setiap anggota tim hanya melihat data yang menjadi tugasnya.",
+      },
+    ],
+    icon: LayoutDashboard,
+  },
+  {
+    id: "company-profile",
+    title: "Company Profile",
+    summary:
+      "Website profil perusahaan yang rapi dan lengkap untuk memperkenalkan bisnis, layanan, dan reputasi Anda kepada calon klien.",
+    fit: "Cocok untuk bisnis yang ingin tampil profesional dan lebih mudah dipercaya.",
+    price: "Rp 2.500.000",
+    priceNote: "Harga paket",
+    benefits: [
+      {
+        title: "Kredibilitas bisnis",
+        text: "Calon klien melihat identitas bisnis Anda secara jelas dan profesional.",
+      },
+      {
+        title: "Nyaman di semua perangkat",
+        text: "Tampilan menyesuaikan layar HP, tablet, dan komputer.",
+      },
+      {
+        title: "Mudah ditemukan",
+        text: "Struktur halaman ramah mesin pencari agar bisnis lebih mudah dicari.",
+      },
+      {
+        title: "Informasi tertata",
+        text: "Layanan, profil, dan kontak tersaji jelas sehingga calon klien mudah menghubungi Anda.",
+      },
+    ],
+    icon: Building,
+  },
+  {
+    id: "landing-page",
+    title: "Landing Page",
+    summary:
+      "Satu halaman yang dirancang untuk satu tujuan, seperti promosi, pendaftaran, atau penjualan produk, dengan fokus pada konversi.",
+    fit: "Cocok untuk kampanye iklan, peluncuran produk, atau penawaran khusus.",
+    price: "Rp 1.500.000",
+    priceNote: "Harga paket",
+    benefits: [
+      {
+        title: "Fokus pada satu tujuan",
+        text: "Pengunjung diarahkan ke satu tindakan, bukan dibiarkan bingung.",
+      },
+      {
+        title: "Siap untuk iklan",
+        text: "Cocok dijadikan tujuan klik dari iklan dan media sosial.",
+      },
+      {
+        title: "Ringan dan cepat dibuka",
+        text: "Halaman yang ringan menjaga pengunjung tidak pergi sebelum membaca.",
+      },
+      {
+        title: "Pesan yang tegas",
+        text: "Penawaran dan ajakan bertindak disusun singkat dan mudah dipahami.",
+      },
+    ],
+    icon: Monitor,
+  },
+  {
+    id: "automasi",
+    title: "Automasi",
+    summary:
+      "Otomatisasi pekerjaan berulang, seperti pengiriman notifikasi, rekap data, dan penghubung antar aplikasi yang sudah Anda pakai.",
+    fit: "Cocok jika tim Anda menghabiskan banyak waktu untuk tugas yang sama setiap hari.",
+    price: "Sesuai kebutuhan",
+    priceNote: "Dihitung setelah konsultasi",
+    benefits: [
+      {
+        title: "Hemat waktu tim",
+        text: "Tugas rutin berjalan otomatis sehingga tim fokus pada pekerjaan penting.",
+      },
+      {
+        title: "Lebih sedikit kesalahan",
+        text: "Proses yang sama dijalankan dengan cara yang sama setiap kali.",
+      },
+      {
+        title: "Aplikasi saling terhubung",
+        text: "Data berpindah antar aplikasi tanpa disalin ulang secara manual.",
+      },
+      {
+        title: "Respons lebih cepat",
+        text: "Notifikasi dan tindak lanjut terkirim tepat waktu.",
+      },
+    ],
+    icon: Zap,
+  },
+];
+
+const guide = [
+  {
+    need: "Ingin tampil profesional di mata calon klien",
+    pick: "Company Profile",
+    href: "#company-profile",
+  },
+  {
+    need: "Ingin promosi atau beriklan untuk satu produk",
+    pick: "Landing Page",
+    href: "#landing-page",
+  },
+  {
+    need: "Data dan operasional masih berantakan",
+    pick: "Sistem ERP & CRM",
+    href: "#erp-crm",
+  },
+  {
+    need: "Banyak pekerjaan berulang yang menyita waktu",
+    pick: "Automasi",
+    href: "#automasi",
+  },
+];
+---
+
+<MainLayout
+  title="Layanan & Harga - ERP, CRM, Company Profile, Landing Page | Northouse Digital"
+  description="Layanan Northouse Digital: sistem ERP dan CRM, company profile, landing page, dan automasi. Lihat manfaat, kecocokan, dan harga setiap layanan."
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-[#fdfbf9]">
+    <div class="mx-auto max-w-7xl px-5 pb-14 pt-8 sm:px-6 sm:pt-12 lg:pt-20">
+      <header class="max-w-3xl">
+        <p class="inline-flex items-center gap-2 rounded-full bg-violet-600 py-1 pl-1 pr-3 text-xs font-semibold tracking-wider text-white">
+          <span
+            class="grid size-6 place-items-center rounded-full bg-white text-violet-600"
+            aria-hidden="true"
+          >
+            <MessageSquareText class="size-3.5" aria-hidden="true" />
+          </span>
+          <span>Layanan Kami</span>
+        </p>
+
+        <h1 class="mt-5 text-[clamp(2.25rem,8vw,4.25rem)] font-semibold leading-[1.08] tracking-tight text-[#111] sm:mt-6">
+          Layanan dan harga <br />
+          <span class="relative inline-block">
+            yang transparan
+            <svg
+              class="absolute -bottom-2 left-0 w-full"
+              viewBox="0 0 300 12"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 8 C 70 2, 200 2, 298 7"
+                stroke="#f4a9c4"
+                stroke-width="2"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+          </span>
+        </h1>
+
+        <p class="mt-7 max-w-xl text-sm font-light leading-relaxed text-slate-500 sm:text-base">
+          Northouse Digital menawarkan empat layanan untuk membantu bisnis
+          bekerja lebih rapi dan tampil lebih kredibel. Pilih yang sesuai dengan
+          skala dan kebutuhan Anda.
+        </p>
+
+        <nav aria-label="Lompat ke layanan" class="mt-8 flex flex-wrap gap-2">
+          {services.map((s) => (
+            <a
+              href={`#${s.id}`}
+              class="rounded-full bg-[#fdeee9] px-4 py-2 text-sm font-medium text-[#222] transition hover:bg-[#fbe3db] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+            >
+              {s.title}
+            </a>
+          ))}
+        </nav>
+      </header>
+    </div>
+  </section>
+
+  <!-- DETAIL LAYANAN -->
+  {services.map((s, i) => {
+    const ServiceIcon = s.icon;
+    return (
+    <section
+      id={s.id}
+      class:list={["scroll-mt-20", i % 2 === 0 ? "bg-white" : "bg-[#fdfbf9]"]}
+    >
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:py-20">
+        <div class:list={[i % 2 === 1 && "lg:order-2"]}>
+          <span
+            class="grid size-12 place-items-center rounded-full bg-violet-600 text-white"
+            aria-hidden="true"
+          >
+            <ServiceIcon class="size-6" aria-hidden="true" />
+          </span>
+
+          <h2 class="mt-5 text-3xl font-semibold leading-tight tracking-tight text-[#111] sm:text-4xl">
+            {s.title}
+          </h2>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+            {s.summary}
+          </p>
+
+          <p class="mt-5 max-w-xl rounded-2xl bg-[#fdeee9] px-4 py-3 text-sm leading-relaxed text-[#222]">
+            {s.fit}
+          </p>
+
+          <div class="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <div>
+              <p class="text-xs text-slate-500">{s.priceNote}</p>
+              <p class="mt-0.5 text-2xl font-semibold text-violet-700">
+                {s.price}
+              </p>
+            </div>
+            <a
+              href="/kontak"
+              class="inline-flex w-full items-center justify-between gap-3 rounded-full bg-primary-gradient py-3.5 pl-6 pr-4 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(109,40,217,.6)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto sm:justify-start"
+            >
+              <span>Tanyakan layanan ini</span>
+              <ArrowRight class="size-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div class="h-fit rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_16px_36px_-24px_rgba(0,0,0,.12)] sm:p-8">
+          <h3 class="text-lg font-semibold text-[#111]">
+            Manfaat untuk bisnis Anda
+          </h3>
+          <ul class="mt-5 space-y-5">
+            {s.benefits.map((b) => (
+              <li class="flex gap-3">
+                <span
+                  class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-emerald-500 text-white"
+                  aria-hidden="true"
+                >
+                  <Check class="size-3.5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h4 class="text-base font-medium text-[#111]">{b.title}</h4>
+                  <p class="mt-0.5 text-sm leading-relaxed text-slate-600">
+                    {b.text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+    );
+  })}
+
+  <!-- PANDUAN MEMILIH + CTA -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:py-20">
+      <header class="max-w-2xl">
+        <h2 class="text-3xl font-semibold leading-tight tracking-tight text-[#111] sm:text-4xl">
+          Belum yakin pilih yang mana?
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-slate-600">
+          Mulai dari kebutuhan Anda. Kami bantu menentukan layanan yang paling
+          pas.
+        </p>
+      </header>
+
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+        {guide.map((g) => (
+          <li>
+            <a
+              href={g.href}
+              class="group flex h-full items-center justify-between gap-4 rounded-3xl border border-slate-200/80 bg-white p-5 transition hover:border-violet-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600 sm:p-6"
+            >
+              <div>
+                <p class="text-sm text-slate-600">{g.need}</p>
+                <p class="mt-1 text-lg font-semibold text-[#111] transition group-hover:text-violet-700">
+                  {g.pick}
+                </p>
+              </div>
+              <span
+                aria-hidden="true"
+                class="grid size-9 shrink-0 place-items-center rounded-full bg-violet-600 text-white"
+              >
+                <ArrowRight class="size-4" aria-hidden="true" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <aside class="mt-12 flex flex-col gap-6 rounded-3xl bg-[#151515] px-6 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+        <div class="max-w-xl">
+          <h2 class="text-2xl font-semibold text-white sm:text-3xl">
+            Siap membahas kebutuhan Anda?
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">
+            Ceritakan kebutuhan bisnis Anda. Kami akan membantu menentukan
+            layanan dan estimasi yang sesuai.
+          </p>
+        </div>
+        <a
+          href="/kontak"
+          class="inline-flex w-full shrink-0 items-center justify-between gap-3 rounded-full bg-primary-gradient py-3.5 pl-6 pr-4 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(109,40,217,.6)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:justify-start"
+        >
+          <span>Mulai Sekarang</span>
+          <ArrowRight class="size-4" aria-hidden="true" />
+        </a>
+      </aside>
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,242 @@
+---
+import { ArrowRight, MessageSquareText } from "@lucide/astro";
+import { getCollection } from "astro:content";
+import MainLayout from "../../layouts/MainLayout.astro";
+
+const items = (await getCollection("portofolio")).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title, "id"),
+);
+
+const categories = [
+  ...new Set(items.map((i) => i.data.category).filter(Boolean)),
+] as string[];
+
+const counts = categories.map(
+  (cat) => items.filter((i) => i.data.category === cat).length,
+);
+
+const filterBase =
+  "filter-btn rounded-full px-4 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 bg-[#fdeee9] text-[#222] hover:bg-[#fbe3db] aria-pressed:bg-violet-600 aria-pressed:text-white";
+---
+
+<MainLayout
+  title="Portofolio Hasil Pembuatan Website Klien"
+  description="Lihat kumpulan hasil karya dan studi kasus pembuatan website perusahaan, sistem ERP/CRM, UMKM, dan landing page yang telah kami kerjakan."
+>
+  <section class="relative overflow-hidden bg-[#fdfbf9]">
+    <div class="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-6 sm:pt-12 lg:pt-20">
+      <!-- Header -->
+      <div>
+        <header>
+          <p class="inline-flex items-center gap-2 rounded-full bg-violet-600 py-1 pl-1 pr-3 text-xs font-semibold tracking-wider text-white">
+            <span
+              class="grid size-6 place-items-center rounded-full bg-white text-violet-600"
+              aria-hidden="true"
+            >
+              <MessageSquareText class="size-3.5" aria-hidden="true" />
+            </span>
+            <span>Arsip Portofolio</span>
+          </p>
+
+          <h1 class="mt-5 text-[clamp(2.25rem,8vw,4.25rem)] font-semibold leading-[1.08] tracking-tight text-[#111] sm:mt-6">
+            Portofolio <br />
+            <span class="relative inline-block">
+              Karya Terbaik
+              <svg
+                class="absolute -bottom-2 left-0 w-full"
+                viewBox="0 0 300 12"
+                preserveAspectRatio="none"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 8 C 70 2, 200 2, 298 7"
+                  stroke="#f4a9c4"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                ></path>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="mt-7 max-w-lg text-sm font-light leading-relaxed text-slate-500 sm:text-base">
+            Proyek website dan sistem digital yang kami kerjakan agar bisnis
+            klien tampil lebih kredibel, terstruktur, dan bertumbuh.
+          </p>
+        </header>
+      </div>
+
+      {items.length > 0 ? (
+        <>
+          {categories.length > 1 && (
+            <div
+              class="mt-12 flex flex-wrap items-center gap-2 sm:mt-16"
+              role="group"
+              aria-label="Filter kategori proyek"
+            >
+              <button
+                type="button"
+                data-filter="all"
+                aria-pressed="true"
+                class={filterBase}
+              >
+                Semua ({items.length})
+              </button>
+              {categories.map((cat, i) => (
+                <button
+                  type="button"
+                  data-filter={cat}
+                  aria-pressed="false"
+                  class={filterBase}
+                >
+                  {cat} ({counts[i]})
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div
+            class:list={[
+              "grid gap-8 md:grid-cols-2 lg:gap-10",
+              categories.length > 1 ? "mt-8" : "mt-12",
+            ]}
+          >
+            {items.map((item) => (
+              <article
+                data-card
+                data-category={item.data.category || ""}
+                class="group flex flex-col rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_16px_36px_-24px_rgba(0,0,0,.12)] transition hover:border-violet-300 sm:p-6"
+              >
+                <a
+                  href={`/portofolio/${item.id}/`}
+                  class="flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600"
+                >
+                  <figure class="m-0 overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200/80">
+                    <div
+                      class="flex items-center gap-1.5 bg-white px-4 py-2.5"
+                      aria-hidden="true"
+                    >
+                      <span class="size-2.5 rounded-full bg-[#f4a9c4]" />
+                      <span class="size-2.5 rounded-full bg-[#fdeee9] ring-1 ring-[#f4a9c4]/40" />
+                      <span class="size-2.5 rounded-full bg-violet-200" />
+                    </div>
+                    <div class="relative aspect-[16/10]">
+                      {item.data.image ? (
+                        <img
+                          src={item.data.image}
+                          alt={item.data.imageAlt || item.data.title}
+                          loading="lazy"
+                          class="h-full w-full object-cover object-top motion-safe:transition motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <span class="absolute inset-0 grid place-items-center text-xs font-medium text-slate-400">
+                          Preview belum tersedia
+                        </span>
+                      )}
+                    </div>
+                  </figure>
+
+                  <div class="mt-5 flex flex-wrap items-center gap-2.5 text-xs">
+                    {item.data.category && (
+                      <span class="rounded-full bg-[#fdeee9] px-3 py-1 font-medium text-[#222]">
+                        {item.data.category}
+                      </span>
+                    )}
+                    <span class="flex items-center gap-1.5 text-slate-500">
+                      <span
+                        class="size-1 rounded-full bg-violet-500"
+                        aria-hidden="true"
+                      />
+                      {item.data.year || "2026"}
+                    </span>
+                    {item.data.client && (
+                      <span class="flex items-center gap-1.5 text-slate-500">
+                        <span
+                          class="size-1 rounded-full bg-slate-400"
+                          aria-hidden="true"
+                        />
+                        {item.data.client}
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 class="mt-3 text-xl font-semibold leading-snug text-[#111] transition group-hover:text-violet-700 sm:text-2xl">
+                    {item.data.title}
+                  </h2>
+
+                  {item.data.description && (
+                    <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
+                      {item.data.description}
+                    </p>
+                  )}
+
+                  <span class="mt-auto inline-flex items-center gap-2.5 pt-5 text-sm font-medium text-violet-700">
+                    <span
+                      aria-hidden="true"
+                      class="grid size-8 place-items-center rounded-full bg-violet-600 text-white transition group-hover:brightness-110"
+                    >
+                      <ArrowRight class="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+                    </span>
+                    <span>Baca studi kasus</span>
+                  </span>
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <p
+            id="empty-filter"
+            class="mt-10 hidden rounded-3xl border border-slate-200/80 bg-white p-8 text-center text-sm text-slate-600"
+          >
+            Belum ada proyek di kategori ini. Pilih kategori lain.
+          </p>
+
+          <!-- CTA -->
+          <aside class="mt-16 flex flex-col gap-6 rounded-3xl bg-[#151515] px-6 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+            <div class="max-w-xl">
+              <h2 class="text-2xl font-semibold text-white sm:text-3xl">
+                Punya kebutuhan serupa?
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-white/60">
+                Ceritakan kebutuhan bisnis Anda. Kami bantu tentukan solusi yang
+                paling sesuai.
+              </p>
+            </div>
+            <a
+              href="/kontak"
+              class="inline-flex w-full shrink-0 items-center justify-between gap-3 rounded-full bg-primary-gradient py-3.5 pl-6 pr-4 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(109,40,217,.6)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:justify-start"
+            >
+              <span>Mulai Sekarang</span>
+              <ArrowRight class="size-4" aria-hidden="true" />
+            </a>
+          </aside>
+        </>
+      ) : (
+        <div class="mt-12 rounded-3xl border border-slate-200/80 bg-white p-8 text-center">
+          <p class="text-sm text-slate-600">Belum ada data portofolio.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+  const cards = document.querySelectorAll<HTMLElement>("[data-card]");
+  const empty = document.getElementById("empty-filter");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = filter === "all" || card.dataset.category === filter;
+        card.classList.toggle("hidden", !show);
+        if (show) visible++;
+      });
+      empty?.classList.toggle("hidden", visible > 0);
+    });
+  });
+</script>

@@ -1,0 +1,133 @@
+---
+import { Image } from "astro:assets";
+import { Menu, X } from "@lucide/astro";
+import Logo from "../assets/logo-nh.png";
+import WhatsappIcon from "../assets/whatsapp.svg";
+
+const navItems = [
+  { name: "Home", href: "/" },
+  { name: "Layanan", href: "/layanan" },
+  { name: "Portofolio", href: "/portofolio" },
+  { name: "Tentang Kami", href: "/tentang" },
+  { name: "Kontak", href: "/kontak" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+
+// Gaya pill yang dipakai di semua item (desktop, mobile, CTA)
+const pillBase =
+  "inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-colors duration-200";
+const pillActive = "bg-primary-gradient text-white";
+const pillIdle = "text-slate-600 hover:bg-violet-50 hover:text-primary";
+---
+
+<header class="sticky top-0 z-50 border-b border-violet-200/70 bg-white/90 backdrop-blur">
+  <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 lg:px-6">
+    <!-- Logo -->
+    <a
+      href="/"
+      class="flex items-center gap-2 text-xl font-black italic tracking-tight text-slate-900"
+    >
+      <Image src={Logo} alt="Brand Logo" class="h-10 w-auto" />
+      <span>Northhouse Digital</span>
+    </a>
+
+    <!-- Desktop menu -->
+    <ul class="hidden items-center gap-1 lg:flex">
+      {navItems.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <li>
+            <a
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[pillBase, active ? pillActive : pillIdle]}
+            >
+              {item.name}
+              {active && <span class="h-1.5 w-1.5 rounded-full bg-white" />}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    <!-- Desktop CTA -->
+    <div class="hidden lg:block">
+      <a
+        href="/kontak"
+        class:list={[
+          pillBase,
+          "bg-primary-gradient font-semibold text-white hover:brightness-110",
+        ]}
+      >
+        <Image src={WhatsappIcon} alt="Whatsapp Icon" class="h-4 w-4" />
+        <span>Konsultasi Gratis</span>
+      </a>
+    </div>
+
+    <!-- Tombol hamburger (mobile) -->
+    <button
+      id="menu-btn"
+      type="button"
+      aria-label="Buka menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 hover:bg-violet-50 hover:text-primary lg:hidden"
+    >
+      <Menu id="icon-open" class="h-6 w-6" aria-hidden="true" />
+      <X id="icon-close" class="hidden h-6 w-6" aria-hidden="true" />
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-slate-200 bg-white lg:hidden"
+  >
+    <ul class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
+      {navItems.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <li>
+            <a
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[pillBase, "w-full", active ? pillActive : pillIdle]}
+            >
+              {item.name}
+              {active && <span class="h-1.5 w-1.5 rounded-full bg-white" />}
+            </a>
+          </li>
+        );
+      })}
+      <li class="pt-2">
+        <a
+          href="/kontak"
+          class:list={[
+            pillBase,
+            "w-full justify-center bg-primary-gradient font-semibold text-white hover:brightness-110",
+          ]}
+        >
+          <Image src={WhatsappIcon} alt="Whatsapp Icon" class="h-4 w-4" />
+          <span>Konsultasi Gratis</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  const iconOpen = document.getElementById("icon-open");
+  const iconClose = document.getElementById("icon-close");
+
+  btn?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", String(open));
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+  });
+</script>
