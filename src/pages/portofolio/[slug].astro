@@ -2,6 +2,10 @@
 import { ArrowLeft, ArrowRight, MessageSquareText } from "@lucide/astro";
 import { getCollection, render } from "astro:content";
 import MainLayout from "../../layouts/MainLayout.astro";
+import { whatsappUrl } from "../../config/contact";
+import Badge from "../../components/ui/Badge.astro";
+import Button from "../../components/ui/Button.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
 
 export async function getStaticPaths() {
   const items = (await getCollection("portofolio")).sort((a, b) =>
@@ -19,6 +23,18 @@ export async function getStaticPaths() {
 
 const { item, next } = Astro.props;
 const { Content } = await render(item);
+const galleryImages = [
+  ...(item.data.image
+    ? [
+        {
+          src: item.data.image,
+          alt: item.data.imageAlt || item.data.title,
+          caption: "Tampilan utama",
+        },
+      ]
+    : []),
+  ...(item.data.gallery ?? []),
+];
 
 const meta = [
   { label: "Kategori", value: item.data.category },
@@ -44,7 +60,7 @@ const prose = [
 ---
 
 <MainLayout
-  title={`${item.data.title} | Portofolio BrandAnda`}
+  title={`${item.data.title} | Portofolio Northhouse Digital`}
   description={item.data.description}
 >
   <article class="relative overflow-hidden bg-[#fdfbf9]">
@@ -60,46 +76,76 @@ const prose = [
 
       <!-- Header -->
       <header class="mt-8 max-w-3xl">
-        <p class="inline-flex items-center gap-2 rounded-full bg-violet-600 py-1 pl-1 pr-3 text-xs font-semibold tracking-wider text-white">
-          <span
-            class="grid size-6 place-items-center rounded-full bg-white text-violet-600"
-            aria-hidden="true"
-          >
-            <MessageSquareText class="size-3.5" aria-hidden="true" />
-          </span>
-          <span>Studi Kasus</span>
-        </p>
-
-        <h1 class="mt-5 text-[clamp(2rem,6vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-[#111]">
-          {item.data.title}
-        </h1>
-
-        {item.data.description && (
-          <p class="mt-5 max-w-2xl text-base font-light leading-relaxed text-slate-500">
-            {item.data.description}
-          </p>
-        )}
+        <Badge label="Studi Kasus" variant="violet">
+          <MessageSquareText class="size-3.5" aria-hidden="true" />
+        </Badge>
+        <div class="mt-5">
+          <SectionHeading
+            level="h1"
+            size="display"
+            title={item.data.title}
+            description={item.data.description}
+            descriptionTone="muted"
+          />
+        </div>
       </header>
 
-      <!-- Gambar utama -->
-      {item.data.image && (
-        <figure class="mt-10 overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-3 shadow-[0_16px_36px_-24px_rgba(0,0,0,.12)] sm:mt-12 sm:p-4">
-          <div class="overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200/80">
-            <div
-              class="flex items-center gap-1.5 bg-white px-4 py-3"
-              aria-hidden="true"
-            >
-              <span class="size-2.5 rounded-full bg-[#f4a9c4]" />
-              <span class="size-2.5 rounded-full bg-[#fdeee9] ring-1 ring-[#f4a9c4]/40" />
-              <span class="size-2.5 rounded-full bg-violet-200" />
-            </div>
-            <img
-              src={item.data.image}
-              alt={item.data.imageAlt || item.data.title}
-              class="h-auto w-full"
-            />
+      {galleryImages.length > 0 && (
+        <section class="mt-10 sm:mt-12" aria-labelledby="gallery-heading">
+          <div class="mb-5 flex items-end justify-between gap-4">
+            <h2 id="gallery-heading" class="text-xl font-semibold text-[#111] sm:text-2xl">
+              Preview Proyek
+            </h2>
+            <p class="text-sm text-slate-500">
+              {galleryImages.length} gambar
+            </p>
           </div>
-        </figure>
+          <figure class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-2 shadow-[0_16px_36px_-24px_rgba(0,0,0,.12)] sm:rounded-3xl sm:p-3">
+            <div class="grid aspect-[16/10] place-items-center overflow-hidden rounded-xl bg-slate-100 sm:rounded-2xl">
+              <img
+                data-gallery-preview
+                src={galleryImages[0].src}
+                alt={galleryImages[0].alt || item.data.title}
+                fetchpriority="high"
+                class="size-full object-contain"
+              />
+            </div>
+            <figcaption
+              data-gallery-caption
+              class="px-2 pb-1 pt-3 text-sm text-slate-600"
+            >
+              {galleryImages[0].caption || galleryImages[0].alt || item.data.title}
+            </figcaption>
+          </figure>
+
+          {galleryImages.length > 1 && (
+            <div
+              role="group"
+              aria-label="Pilih gambar preview"
+              class="mt-4 flex gap-3 overflow-x-auto pb-2"
+            >
+              {galleryImages.map((image, index) => (
+                <button
+                  type="button"
+                  data-gallery-thumb
+                  data-src={image.src}
+                  data-alt={image.alt || `${item.data.title} - gambar ${index + 1}`}
+                  data-caption={image.caption || image.alt || item.data.title}
+                  aria-label={`Tampilkan gambar ${index + 1}`}
+                  aria-pressed={index === 0 ? "true" : "false"}
+                  class="shrink-0 overflow-hidden rounded-xl border-2 border-transparent bg-white p-1 transition hover:border-violet-300 aria-pressed:border-violet-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+                >
+                  <img
+                    src={image.src}
+                    alt=""
+                    loading="lazy"
+                    class="h-16 w-24 rounded-lg object-cover object-top sm:h-20 sm:w-32"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
       )}
 
       <!-- Isi + info proyek -->
@@ -122,9 +168,7 @@ const prose = [
                   <dt class="text-xs text-slate-500">{m.label}</dt>
                   <dd class="mt-1 text-sm font-medium text-[#111]">
                     {m.label === "Kategori" ? (
-                      <span class="inline-block rounded-full bg-[#fdeee9] px-3 py-1 text-xs">
-                        {m.value}
-                      </span>
+                      <Badge label={m.value} icon={false} />
                     ) : (
                       m.value
                     )}
@@ -168,14 +212,29 @@ const prose = [
             sesuai.
           </p>
         </div>
-        <a
-          href="/kontak"
-          class="inline-flex w-full shrink-0 items-center justify-between gap-3 rounded-full bg-primary-gradient py-3.5 pl-6 pr-4 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(109,40,217,.6)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:justify-start"
-        >
-          <span>Mulai Sekarang</span>
-          <ArrowRight class="size-4" aria-hidden="true" />
-        </a>
+        <Button href={whatsappUrl} label="Mulai Sekarang" />
       </aside>
     </div>
+
   </article>
 </MainLayout>
+
+<script>
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const thumb = event.target.closest<HTMLButtonElement>("[data-gallery-thumb]");
+    if (!thumb) return;
+
+    const section = thumb.closest("section");
+    const preview = section?.querySelector<HTMLImageElement>("[data-gallery-preview]");
+    const caption = section?.querySelector<HTMLElement>("[data-gallery-caption]");
+    if (!preview) return;
+
+    preview.src = thumb.dataset.src || "";
+    preview.alt = thumb.dataset.alt || "";
+    if (caption) caption.textContent = thumb.dataset.caption || "";
+    section?.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button === thumb));
+    });
+  });
+</script>

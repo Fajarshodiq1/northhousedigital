@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { Menu, X } from "@lucide/astro";
 import Logo from "../assets/logo-nh.png";
 import WhatsappIcon from "../assets/whatsapp.svg";
+import { whatsappUrl } from "../config/contact";
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -31,7 +32,7 @@ const pillIdle = "text-slate-600 hover:bg-violet-50 hover:text-primary";
       class="flex items-center gap-2 text-xl font-black italic tracking-tight text-slate-900"
     >
       <Image src={Logo} alt="Brand Logo" class="h-10 w-auto" />
-      <span>Northhouse Digital</span>
+      <span class="hidden md:block">Northhouse Digital</span>
     </a>
 
     <!-- Desktop menu -->
@@ -56,7 +57,7 @@ const pillIdle = "text-slate-600 hover:bg-violet-50 hover:text-primary";
     <!-- Desktop CTA -->
     <div class="hidden lg:block">
       <a
-        href="/kontak"
+        href={whatsappUrl}
         class:list={[
           pillBase,
           "bg-primary-gradient font-semibold text-white hover:brightness-110",
@@ -104,7 +105,7 @@ const pillIdle = "text-slate-600 hover:bg-violet-50 hover:text-primary";
       })}
       <li class="pt-2">
         <a
-          href="/kontak"
+          href={whatsappUrl}
           class:list={[
             pillBase,
             "w-full justify-center bg-primary-gradient font-semibold text-white hover:brightness-110",
@@ -129,5 +130,14 @@ const pillIdle = "text-slate-600 hover:bg-violet-50 hover:text-primary";
     btn.setAttribute("aria-expanded", String(open));
     iconOpen?.classList.toggle("hidden", open);
     iconClose?.classList.toggle("hidden", !open);
+  });
+
+  menu?.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.classList.add("hidden");
+      btn?.setAttribute("aria-expanded", "false");
+      iconOpen?.classList.remove("hidden");
+      iconClose?.classList.add("hidden");
+    });
   });
 </script>

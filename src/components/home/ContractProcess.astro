@@ -1,43 +1,42 @@
 ---
+import { FileCheck } from "@lucide/astro";
+import Badge from "../ui/Badge.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
 const steps = [
   {
     title: "Diskusi kebutuhan",
-    description:
-      "Kita bahas tujuan, fitur, materi, dan kebutuhan teknis proyek bersama.",
+    description: "Kami membahas tujuan, fitur, dan kebutuhan proyek.",
   },
   {
-    title: "Penawaran dan ruang lingkup",
-    description:
-      "Kami susun rincian pekerjaan, hasil yang diserahkan, jadwal, biaya, serta tahapan pembayaran untuk ditinjau bersama.",
+    title: "Penawaran",
+    description: "Kami menyusun pekerjaan, hasil, jadwal, dan biaya.",
   },
   {
     title: "Persetujuan dan kontrak",
-    description:
-      "Kedua pihak meninjau dan menyepakati dokumen kerja sama. Perubahan ruang lingkup dibicarakan dan dicatat sebelum dikerjakan.",
+    description: "Dokumen kerja sama ditinjau dan disetujui kedua pihak.",
   },
   {
-    title: "Pengerjaan dengan komitmen bersama",
-    description:
-      "Proyek berjalan sesuai tahapan yang disepakati. Kami memberi kabar progres; klien menyiapkan materi, akses, dan umpan balik sesuai jadwal.",
+    title: "Pengerjaan",
+    description: "Kami mengerjakan proyek dan memberi kabar progres berkala.",
   },
   {
     title: "Pemeriksaan dan serah terima",
-    description:
-      "Hasil ditinjau bersama, lalu diserahterimakan sesuai ruang lingkup dan ketentuan pendampingan dalam kesepakatan.",
+    description: "Hasil ditinjau, diperbaiki jika perlu, lalu diserahterimakan.",
   },
 ];
 
 const commitments = [
   {
     party: "Dari kami",
-    text: "Menjaga pekerjaan tetap sesuai kesepakatan dan memberi pembaruan progres secara berkala.",
+    text: "Bekerja sesuai kesepakatan dan memberi informasi progres.",
     card: "bg-[#151515] text-white",
     dot: "bg-violet-500",
-    body: "text-white/60",
+    body: "text-white/70",
   },
   {
     party: "Dari klien",
-    text: "Menyediakan materi, akses, persetujuan, dan pembayaran sesuai jadwal yang telah disetujui.",
+    text: "Menyiapkan materi, akses, persetujuan, dan pembayaran tepat waktu.",
     card: "bg-[#fdeee9] text-[#111]",
     dot: "bg-violet-600",
     body: "text-slate-600",
@@ -47,40 +46,43 @@ const commitments = [
 
 <section
   aria-labelledby="agreement-heading"
-  class="bg-[#fdfbf9] py-20 text-[#111] sm:py-28 lg:py-32"
+  class="bg-[#fdfbf9] py-12 text-[#111] sm:py-16 lg:py-24"
 >
-  <div class="mx-auto max-w-7xl px-5">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-      <header class="lg:sticky lg:top-24 lg:self-start">
-        <h2
-          id="agreement-heading"
-          class="text-balance text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.1] tracking-tight"
-        >
-          Semua disepakati secara tertulis sebelum pengerjaan dimulai.
-        </h2>
-        <p class="mt-6 max-w-md text-sm font-light leading-relaxed text-slate-500 sm:text-base">
-          Ruang lingkup, jadwal, biaya, mekanisme pembayaran, dan tanggung jawab
-          masing-masing pihak kita catat bersama, agar tidak ada yang perlu
-          ditebak di tengah jalan.
-        </p>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <header class="mx-auto max-w-2xl text-center lg:sticky lg:top-24 lg:mx-0 lg:max-w-none lg:self-start lg:text-left">
+        <Badge label="Alur Kerja Sama">
+          <FileCheck class="size-3.5 sm:size-4" aria-hidden="true" />
+        </Badge>
+        <div class="mt-4 sm:mt-5">
+          <SectionHeading
+            id="agreement-heading"
+            title="Semua Disepakati Sebelum Pengerjaan"
+            description="Lingkup, jadwal, biaya, dan tanggung jawab dicatat agar proyek berjalan jelas."
+          />
+        </div>
       </header>
 
       <div>
-        <ol class="border-t border-[#111]">
+        <!-- Langkah: nomor mengecil di mobile agar teks punya ruang lebih -->
+        <ol
+          aria-label="Tahapan kerja sama"
+          class="m-0 list-none border-t border-[#111] p-0"
+        >
           {steps.map((step, index) => (
-            <li class="grid grid-cols-[3.25rem_1fr] gap-x-4 border-b border-slate-200 py-7 sm:grid-cols-[5.5rem_1fr] sm:py-9">
+            <li class="grid grid-cols-[2.5rem_1fr] gap-x-3 border-b border-slate-200 py-5 sm:grid-cols-[4rem_1fr] sm:gap-x-4 sm:py-7 lg:grid-cols-[5rem_1fr] lg:py-8">
               <span
                 aria-hidden="true"
-                class="text-4xl font-light leading-none tabular-nums text-violet-600 sm:text-6xl"
+                class="text-3xl font-light leading-none tabular-nums text-violet-600 sm:text-5xl lg:text-6xl"
               >
                 {index + 1}
               </span>
               <div>
-                <h3 class="text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
+                <h3 class="text-lg font-semibold leading-snug tracking-tight sm:text-xl lg:text-2xl">
                   <span class="sr-only">Langkah {index + 1}: </span>
                   {step.title}
                 </h3>
-                <p class="mt-2 max-w-prose text-sm leading-relaxed text-slate-600 sm:text-[0.95rem]">
+                <p class="mt-1.5 max-w-prose text-sm leading-relaxed text-slate-600 sm:mt-2 sm:text-base">
                   {step.description}
                 </p>
               </div>
@@ -88,21 +90,31 @@ const commitments = [
           ))}
         </ol>
 
-        <div class="mt-12 sm:mt-16">
-          <h3 class="text-lg font-semibold tracking-tight">
+        <div class="mt-10 sm:mt-12 lg:mt-14">
+          <h3 class="text-lg font-semibold tracking-tight sm:text-xl">
             Komitmen berjalan dua arah
           </h3>
-          <dl class="mt-5 grid gap-4 sm:grid-cols-2">
+          <dl class="m-0 mt-4 grid gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-4">
             {commitments.map((item) => (
-              <div class:list={["rounded-3xl p-6", item.card]}>
-                <dt class="flex items-center gap-2 text-sm font-semibold">
+              <div
+                class:list={[
+                  "rounded-2xl p-5 sm:rounded-3xl sm:p-6",
+                  item.card,
+                ]}
+              >
+                <dt class="flex items-center gap-2 text-base font-semibold">
                   <span
                     aria-hidden="true"
-                    class:list={["size-2 rounded-full", item.dot]}
+                    class:list={["size-2 shrink-0 rounded-full", item.dot]}
                   />
                   {item.party}
                 </dt>
-                <dd class:list={["mt-3 text-sm leading-relaxed", item.body]}>
+                <dd
+                  class:list={[
+                    "m-0 mt-2 text-sm leading-relaxed sm:mt-3 sm:text-base",
+                    item.body,
+                  ]}
+                >
                   {item.text}
                 </dd>
               </div>

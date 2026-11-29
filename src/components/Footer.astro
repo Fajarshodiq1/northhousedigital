@@ -1,6 +1,121 @@
-<footer class="border-t border-slate-200 py-8 mt-16 text-center text-sm text-slate-500">
-  <p>
-    &copy; {new Date().getFullYear()} BrandAnda. Jasa Pembuatan Website
-    Profesional.
-  </p>
+---
+import { Image } from "astro:assets";
+import Logo from "../assets/logo-nh.png";
+import { contactConfig, whatsappUrl } from "../config/contact";
+
+const navigationLinks = [
+  { label: "Beranda", href: "/" },
+  { label: "Layanan", href: "/layanan" },
+  { label: "Portofolio", href: "/portofolio" },
+  { label: "Tentang Kami", href: "/tentang" },
+  { label: "Kontak", href: "/kontak" },
+];
+---
+
+<footer class="mt-16 bg-[#111] text-white">
+  <div class="mx-auto max-w-7xl px-5 sm:px-6">
+    <div class="flex flex-col gap-6 border-b border-white/10 py-10 sm:flex-row sm:items-center sm:justify-between sm:py-12">
+      <div>
+        <p class="text-sm font-medium text-violet-300">Siap memulai proyek?</p>
+        <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Mari wujudkan ide digital Anda.
+        </h2>
+      </div>
+      <a
+        href={whatsappUrl}
+        class="inline-flex w-fit items-center gap-3 rounded-full bg-violet-600 py-3.5 pl-6 pr-5 text-sm font-medium text-white transition hover:bg-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        Konsultasi via WhatsApp
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr] lg:gap-16 lg:py-14">
+      <div>
+        <a href="/" class="inline-flex items-center gap-3">
+          <Image src={Logo} alt="" class="h-10 w-10 object-contain" />
+          <span class="text-lg font-semibold tracking-tight">
+            Northhouse Digital
+          </span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
+          Website dan sistem digital yang dirancang untuk membantu bisnis
+          berkembang.
+        </p>
+        <ul class="mt-5 flex items-center gap-2">
+          {contactConfig.social.map((social) => (
+            <li>
+              <a
+                href={social.url}
+                aria-label={`${social.name} ${social.handle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition hover:border-violet-400 hover:bg-violet-600 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="size-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  set:html={social.icon}
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <nav aria-label="Navigasi footer">
+        <h2 class="text-sm font-semibold">Jelajahi</h2>
+        <ul class="mt-4 space-y-3">
+          {navigationLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-sm text-white/60 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="text-sm font-semibold">Hubungi Kami</h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li>
+            <a
+              href={whatsappUrl}
+              class="text-white/60 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              WhatsApp: {contactConfig.whatsapp.display}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:${contactConfig.email}`}
+              class="break-all text-white/60 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              {contactConfig.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-5 text-xs text-white/45 sm:flex sm:items-center sm:justify-between">
+      <p>&copy; {new Date().getFullYear()} Northhouse Digital. Hak cipta dilindungi.</p>
+      <a
+        href="/kontak"
+        class="mt-3 inline-block transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-0"
+      >
+        Hubungi kami
+      </a>
+    </div>
+  </div>
 </footer>

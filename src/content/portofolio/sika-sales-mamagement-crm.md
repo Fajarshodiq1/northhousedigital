@@ -6,6 +6,16 @@ category: "ERP & CRM"
 year: "2026"
 image: "/images/sikagroup.png"
 imageAlt: "Tampilan dashboard Sika Sales Management"
+gallery:
+  - src: "/images/group-portofolio/sikagroup/2.png"
+    alt: "Tampilan Board Assign Account Sika Sales Management"
+    caption: "Tampilan manajemen Target Akun"
+  - src: "/images/group-portofolio/sikagroup/3.png"
+    alt: "Tampilan Activity Akun"
+    caption: "Tampilan manajemen Aktifitas Sales"
+  - src: "/images/group-portofolio/sikagroup/4.png"
+    alt: "Tampilan Quotation"
+    caption: "Tampilan Fitur MVP Quotation"
 tone: "from-stone-300 to-stone-700"
 ---
 

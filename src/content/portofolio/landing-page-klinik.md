@@ -6,6 +6,13 @@ category: "Website & Katalog"
 year: "2026"
 image: "/images/bossed.png"
 imageAlt: "Tampilan website BoSsed Leather"
+gallery:
+  - src: "/images/group-portofolio/bossed/1.png"
+    alt: "Tampilan katalog dan website BoSsed Leather"
+    caption: "Tampilan katalog merchandise"
+  - src: "/images/group-portofolio/bossed/2.png"
+    alt: "Halaman produk BoSsed Leather"
+    caption: "Detail produk merchandise"
 tone: "from-orange-300 to-pink-500"
 ---
 

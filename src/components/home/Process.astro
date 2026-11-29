@@ -1,5 +1,9 @@
 ---
 import { ArrowRight, ChevronLeft, ChevronRight } from "@lucide/astro";
+import { whatsappUrl } from "../../config/contact";
+import Badge from "../ui/Badge.astro";
+import Button from "../ui/Button.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
 const steps = [
   {
     title: "Diskusi ide",
@@ -36,55 +40,47 @@ const steps = [
 
 <section
   aria-labelledby="process-heading"
-  class="overflow-hidden py-16 sm:py-20 lg:py-28"
+  class="overflow-hidden py-12 sm:py-16 lg:py-24"
 >
-  <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-    <header>
-      <p class="inline-flex items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3 text-xs font-medium text-[#222]">
-        <span
-          class="grid size-6 place-items-center rounded-full bg-violet-600 text-white"
-          aria-hidden="true"
-        >
-          <ArrowRight class="size-3.5" aria-hidden="true" />
-        </span>
-        <span>Guideline to Process</span>
-      </p>
-      <h2
-        id="process-heading"
-        class="mt-5 max-w-2xl text-[clamp(2rem,7vw,4rem)] font-semibold leading-[1.08] tracking-tight text-[#111]"
-      >
-        Dari ide hingga solusi siap digunakan.
-      </h2>
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:gap-8 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:px-8">
+    <!-- Rata tengah di mobile/tablet, rata kiri di desktop -->
+    <header class="mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
+      <Badge label="Guideline to Process">
+        <ArrowRight class="size-3.5 sm:size-4" aria-hidden="true" />
+      </Badge>
+      <div class="mt-4 sm:mt-5">
+        <SectionHeading
+          id="process-heading"
+          title="Dari Ide Jadi Solusi"
+          wrapper={false}
+        />
+      </div>
     </header>
 
-    <div class="lg:max-w-sm lg:pb-2">
-      <p class="text-sm leading-relaxed text-slate-600">
-        Setiap proyek kami mulai dari mendengarkan. Alur kerja Anda dipetakan
-        lebih dulu, baru kami bangun solusi yang benar-benar pas.
-      </p>
-      <a
-        href="/kontak"
-        class="mt-5 inline-flex items-center gap-3 rounded-full bg-primary-gradient py-3.5 pl-6 pr-4 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(109,40,217,.6)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
-      >
-        <span>Mulai Diskusi</span>
-        <ArrowRight class="size-4" aria-hidden="true" />
-      </a>
+    <div class="mx-auto max-w-xl text-center lg:mx-0 lg:max-w-sm lg:pb-2 lg:text-left">
+      <SectionHeading
+        description="Kami memahami kebutuhan Anda terlebih dahulu, lalu membangun solusi yang tepat."
+        wrapper={false}
+      />
+      <nav aria-label="Mulai diskusi" class="mt-5 sm:mt-6">
+        <Button href={whatsappUrl} label="Mulai Diskusi" />
+      </nav>
     </div>
   </div>
 
-  <!-- Carousel -->
+  <!-- Carousel: geser (swipe) di mobile, tombol panah mulai md -->
   <div
     data-process
     role="region"
     aria-roledescription="carousel"
     aria-label="Tahapan proses kerja"
-    class="relative mt-10 [--w:82vw] sm:mt-14 md:[--w:min(64vw,960px)]"
+    class="relative mt-8 [--w:84vw] sm:mt-12 sm:[--w:76vw] md:[--w:min(64vw,960px)]"
   >
     <button
       type="button"
       data-prev
       aria-label="Tahap sebelumnya"
-      class="absolute top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-[#222] shadow-lg transition hover:bg-[#fdeee9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 disabled:pointer-events-none disabled:opacity-0"
+      class="absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-[#222] shadow-lg transition hover:bg-[#fdeee9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 disabled:pointer-events-none disabled:opacity-0 md:grid"
       style="left: calc((100% - var(--w)) / 2 - 1.5rem)"
     >
       <ChevronLeft class="size-5" aria-hidden="true" />
@@ -93,7 +89,7 @@ const steps = [
       type="button"
       data-next
       aria-label="Tahap berikutnya"
-      class="absolute top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-violet-600 text-white shadow-lg transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 disabled:pointer-events-none disabled:opacity-0"
+      class="absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full bg-violet-600 text-white shadow-lg transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 disabled:pointer-events-none disabled:opacity-0 md:grid"
       style="right: calc((100% - var(--w)) / 2 - 1.5rem)"
     >
       <ChevronRight class="size-5" aria-hidden="true" />
@@ -102,7 +98,7 @@ const steps = [
     <ul
       data-track
       tabindex="0"
-      class="relative m-0 flex list-none snap-x snap-mandatory gap-4 overflow-x-auto p-0 pb-2 focus-visible:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      class="relative m-0 flex list-none snap-x snap-mandatory gap-3 overflow-x-auto p-0 pb-2 focus-visible:outline-none sm:gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       style="padding-inline: calc((100% - var(--w)) / 2)"
     >
       {steps.map((s, i) => (
@@ -111,38 +107,40 @@ const steps = [
           data-active={i === 0 ? "true" : "false"}
           aria-roledescription="slide"
           aria-label={`${i + 1} dari ${steps.length}`}
-          class="w-[var(--w)] shrink-0 snap-center transition-opacity duration-300 data-[active=false]:opacity-60"
+          class="w-[var(--w)] shrink-0 snap-center transition-opacity duration-300 data-[active=false]:opacity-60 motion-reduce:transition-none"
         >
           <figure
-            class={`relative m-0 h-[340px] overflow-hidden rounded-[28px] bg-gradient-to-br ${s.tone} sm:h-[420px] lg:h-[480px]`}
+            class={`relative m-0 h-[400px] overflow-hidden rounded-3xl bg-gradient-to-br ${s.tone} sm:h-[440px] sm:rounded-[28px] lg:h-[480px]`}
           >
             {s.image && (
               <img
                 src={s.image}
                 alt=""
                 aria-hidden="true"
+                loading="lazy"
+                decoding="async"
                 class="absolute inset-0 size-full object-cover"
               />
             )}
             <span
               aria-hidden="true"
-              class="absolute inset-0 grid place-items-center text-[12rem] font-semibold leading-none tracking-tighter text-white/25 sm:text-[16rem]"
+              class="absolute inset-0 grid place-items-center text-[9rem] font-semibold leading-none tracking-tighter text-white/25 sm:text-[14rem]"
             >
               {String(i + 1).padStart(2, "0")}
             </span>
-            <p class="absolute left-5 top-5 rounded-full border border-white/30 bg-black/10 px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-white sm:left-8 sm:top-8">
+            <p class="absolute left-4 top-4 rounded-full border border-white/30 bg-black/10 px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-white sm:left-8 sm:top-8 sm:px-4 sm:py-2 sm:tracking-[0.18em]">
               Tahap {String(i + 1).padStart(2, "0")} /{" "}
               {String(steps.length).padStart(2, "0")}
             </p>
             <div
               aria-hidden="true"
-              class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 to-transparent"
+              class="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/75 to-transparent"
             />
             <figcaption class="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 text-white sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:p-8">
-              <h3 class="text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
+              <h3 class="text-xl font-semibold leading-snug tracking-tight sm:text-2xl lg:text-3xl">
                 {s.title}
               </h3>
-              <p class="max-w-xs text-xs leading-relaxed text-white/85 sm:text-sm">
+              <p class="text-sm leading-relaxed text-white/90 sm:max-w-xs">
                 {s.desc}
               </p>
             </figcaption>

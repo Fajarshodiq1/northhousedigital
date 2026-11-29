@@ -12,6 +12,11 @@ const portofolio = defineCollection({
     year: z.string().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    gallery: z.array(z.object({
+      src: z.string(),
+      alt: z.string().optional(),
+      caption: z.string().optional(),
+    })).optional(),
     tone: z.string().optional(),
   }),
 });

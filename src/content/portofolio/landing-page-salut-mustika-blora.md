@@ -6,6 +6,10 @@ category: "Landing Page"
 year: "2026"
 image: "/images/salut.png"
 imageAlt: "Tampilan landing page SALUT Mustika Blora"
+gallery:
+  - src: "/images/group-portofolio/salut/2.png"
+    alt: "Tampilan dashboard tambahan pada proyek SALUT Mustika Blora"
+    caption: "Tampilan tambahan proyek"
 tone: "from-violet-200 to-violet-600"
 ---
 

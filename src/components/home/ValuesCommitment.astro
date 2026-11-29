@@ -1,73 +1,88 @@
 ---
-import { Star } from "@lucide/astro";
+import { Star, Target, FileCheck, Route, Handshake } from "@lucide/astro";
+import Badge from "../ui/Badge.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
 
+// `span` mengatur lebar kartu di desktop (grid 12 kolom): 7 + 5, lalu 5 + 7.
 const values = [
   {
     title: "Solusi sesuai kebutuhan",
-    description:
-      "Kami memetakan tujuan dan alur bisnis terlebih dahulu agar fitur yang dibangun punya alasan yang jelas.",
+    description: "Fitur disusun berdasarkan tujuan dan proses bisnis Anda.",
+    icon: Target,
+    span: "lg:col-span-7",
   },
   {
     title: "Ruang lingkup transparan",
-    description:
-      "Fitur, hasil kerja, jadwal, dan biaya dibahas bersama sebelum proyek dimulai.",
+    description: "Fitur, jadwal, hasil kerja, dan biaya disepakati sejak awal.",
+    icon: FileCheck,
+    span: "lg:col-span-5",
   },
   {
     title: "Progres yang terarah",
-    description:
-      "Pekerjaan dibagi dalam tahapan agar kemajuan dan hal yang perlu ditinjau mudah dipantau.",
+    description: "Pekerjaan dibagi per tahap agar progres mudah dipantau.",
+    icon: Route,
+    span: "lg:col-span-5",
   },
   {
     title: "Serah terima yang jelas",
-    description:
-      "Hasil pekerjaan dan pendampingan setelah peluncuran mengikuti ruang lingkup yang disepakati.",
+    description: "Penyelesaian dan pendampingan mengikuti kesepakatan proyek.",
+    icon: Handshake,
+    span: "lg:col-span-7",
   },
 ];
 ---
 
 <section
   aria-labelledby="values-heading"
-  class="bg-white py-16 sm:py-20 lg:py-28"
+  class="bg-white py-14 sm:py-20 lg:py-24"
 >
-  <div class="mx-auto max-w-7xl px-5 sm:px-6">
-    <header class="mx-auto max-w-3xl text-center">
-      <p class="inline-flex items-center gap-2 rounded-full bg-[#fdeee9] py-1 pl-1 pr-3 text-xs font-medium text-[#222]">
-        <span
-          aria-hidden="true"
-          class="grid size-6 place-items-center rounded-full bg-violet-600 text-white"
-        >
-          <Star class="size-3.5" aria-hidden="true" />
-        </span>
-        <span>Nilai & Komitmen</span>
-      </p>
-      <h2
-        id="values-heading"
-        class="mt-5 text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-[#111]"
-      >
-        Kerja sama yang jelas, dari awal hingga serah terima.
-      </h2>
-      <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-        Kami berkomitmen pada proses yang terbuka dan hasil kerja yang selaras
-        dengan kebutuhan serta kesepakatan bersama.
-      </p>
+  <div class="mx-auto max-w-7xl px-4">
+    <header class="mx-auto max-w-2xl text-center">
+      <Badge label="Nilai & Komitmen">
+        <Star class="size-3.5 sm:size-4" aria-hidden="true" />
+      </Badge>
+      <div class="mt-4 sm:mt-5">
+        <SectionHeading
+          id="values-heading"
+          align="center"
+          title="Kerja Sama yang Jelas dan Terarah"
+          description="Proses terbuka, hasil sesuai kebutuhan, dan tanpa biaya tersembunyi."
+        />
+      </div>
     </header>
 
-    <ul class="mt-10 grid list-none gap-4 p-0 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
-      {values.map((value, index) => (
-        <li>
-          <article class="h-full rounded-2xl border border-slate-200 bg-[#fdfbf9] p-5 sm:p-6">
-            <p class="text-sm font-semibold tracking-widest text-violet-600">
-              {String(index + 1).padStart(2, "0")}
-            </p>
-            <h3 class="mt-5 text-lg font-semibold leading-snug text-[#111]">
-              {value.title}
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              {value.description}
-            </p>
-          </article>
-        </li>
-      ))}
+    <!--
+      Mobile: 1 kolom, ikon di kiri teks.
+      sm: 2 kolom sama lebar.
+      lg: grid 12 kolom dengan lebar selang-seling (7/5 lalu 5/7).
+    -->
+    <ul
+      aria-label="Nilai dan komitmen kami"
+      class="m-0 mt-10 grid list-none gap-3 p-0 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-12 lg:gap-5"
+    >
+      {values.map((value) => {
+        const ValueIcon = value.icon;
+        return (
+          <li class={`flex sm:col-span-1 ${value.span}`}>
+            <article class="relative flex w-full items-start gap-4 overflow-hidden rounded-3xl bg-[#fdfbf9] p-5 ring-1 ring-[#efe7e2] sm:flex-col sm:gap-8 sm:p-7 lg:min-h-48 lg:p-8">
+              <span
+                aria-hidden="true"
+                class="grid size-12 shrink-0 place-items-center rounded-2xl bg-violet-600 text-white sm:size-14"
+              >
+                <ValueIcon class="size-6 sm:size-7" aria-hidden="true" />
+              </span>
+              <div class="min-w-0">
+                <h3 class="text-lg font-semibold leading-snug text-slate-900 sm:text-xl">
+                  {value.title}
+                </h3>
+                <p class="mt-1.5 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
+                  {value.description}
+                </p>
+              </div>
+            </article>
+          </li>
+        );
+      })}
     </ul>
   </div>
 </section>

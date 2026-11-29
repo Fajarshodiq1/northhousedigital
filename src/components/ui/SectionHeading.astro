@@ -1,0 +1,91 @@
+---
+interface Props {
+  id?: string;
+  title?: string;
+  description?: string;
+  level?: "h1" | "h2";
+  align?: "left" | "center";
+  size?: "display" | "section";
+  descriptionTone?: "slate" | "muted";
+  class?: string;
+  wrapper?: boolean;
+}
+
+const {
+  id,
+  title,
+  description,
+  level = "h2",
+  align = "left",
+  size = "section",
+  descriptionTone = "slate",
+  class: className,
+  wrapper = true,
+} = Astro.props;
+const Heading = level;
+---
+
+{wrapper ? (
+  <header
+    class:list={[
+      // align === "center" ? "mx-auto text-center" : "text-left",
+      className,
+    ]}
+  >
+    {title && (
+      <Heading
+        id={id}
+        class:list={[
+          "font-semibold leading-tight tracking-tight text-[#111] text-center lg:text-left",
+          size === "display"
+            ? "text-[clamp(2.25rem,8vw,4.25rem)] leading-[1.08]"
+            : "text-2xl sm:text-3xl lg:text-4xl",
+        ]}
+      >
+        {title}
+      </Heading>
+    )}
+    {description && (
+      <p
+        class:list={[
+          "mt-3 max-w-2xl text-base leading-relaxed sm:mt-4 sm:text-lg",
+          descriptionTone === "muted"
+            ? "font-light text-slate-500"
+            : "text-slate-600",
+          align === "center" ? "mx-auto" : "",
+        ]}
+      >
+        {description}
+      </p>
+    )}
+  </header>
+) : (
+  <>
+    {title && (
+      <Heading
+        id={id}
+        class:list={[
+          "font-semibold leading-tight tracking-tight text-[#111]",
+          size === "display"
+            ? "text-[clamp(2.25rem,8vw,4.25rem)] leading-[1.08]"
+            : "text-2xl sm:text-3xl lg:text-4xl",
+        ]}
+      >
+        {title}
+      </Heading>
+    )}
+    {description && (
+      <p
+        class:list={[
+          "mt-3 max-w-2xl text-base leading-relaxed sm:mt-4 sm:text-lg",
+          descriptionTone === "muted"
+            ? "font-light text-slate-500"
+            : "text-slate-600",
+          align === "center" ? "mx-auto" : "",
+        ]}
+      >
+        {description}
+      </p>
+    )}
+  </>
+)}

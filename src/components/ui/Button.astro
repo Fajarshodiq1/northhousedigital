@@ -1,0 +1,44 @@
+---
+import { ArrowRight } from "@lucide/astro";
+
+interface Props {
+  href: string;
+  label: string;
+  variant?: "primary" | "secondary" | "dark";
+  target?: "_blank";
+  rel?: string;
+  class?: string;
+  fullWidth?: boolean;
+  icon?: boolean;
+}
+
+const {
+  href,
+  label,
+  variant = "primary",
+  target,
+  rel,
+  class: className,
+  fullWidth = true,
+  icon = true,
+} = Astro.props;
+---
+
+<a
+  href={href}
+  target={target}
+  rel={rel}
+  class:list={[
+    "inline-flex min-h-12 items-center justify-between gap-3 rounded-full py-3 pl-6 pr-4 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-base",
+    fullWidth ? "w-full sm:w-auto" : "w-auto",
+    variant === "primary"
+      ? "bg-primary-gradient text-white shadow-[0_10px_24px_-8px_rgba(109,40,217,.6)] hover:brightness-110 focus-visible:outline-violet-600"
+      : variant === "secondary"
+        ? "bg-[#fdeee9] text-[#222] hover:bg-[#fbe3db] focus-visible:outline-violet-600"
+        : "bg-[#111] text-white hover:bg-violet-600 focus-visible:outline-violet-600",
+    className,
+  ]}
+>
+  <span>{label}</span>
+  {icon && <ArrowRight class="size-5 shrink-0" aria-hidden="true" />}
+</a>

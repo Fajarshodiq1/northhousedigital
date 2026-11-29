@@ -1,6 +1,5 @@
 ---
 import {
-  ArrowRight,
   ChevronDown,
   Monitor,
   PanelsTopLeft,
@@ -9,12 +8,16 @@ import {
   Wrench,
   Zap,
 } from "@lucide/astro";
+import { whatsappUrl } from "../../config/contact";
+import Badge from "../ui/Badge.astro";
+import Button from "../ui/Button.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
 
 // Ganti deskripsi, badge, dan image sesuai layanan Anda.
 const services = [
   {
     title: "Website",
-    desc: "Landing page, company profile, hingga toko online yang cepat, rapi di semua perangkat, dan siap dicari pelanggan di Google.",
+    desc: "Landing page, company profile, dan toko online yang cepat serta tampil rapi di semua perangkat.",
     badge: "Responsif",
     image: "/images/service-website.jpg",
     tone: "from-violet-200 to-violet-500",
@@ -22,7 +25,7 @@ const services = [
   },
   {
     title: "Automation",
-    desc: "Pekerjaan berulang seperti notifikasi WhatsApp, input data, dan laporan dijalankan otomatis agar tim Anda fokus ke hal yang lebih penting.",
+    desc: "Otomatiskan notifikasi, input data, dan laporan agar tim lebih fokus pada pekerjaan penting.",
     badge: "Hemat waktu",
     image: "/images/service-automation.jpg",
     tone: "from-pink-200 to-pink-500",
@@ -30,7 +33,7 @@ const services = [
   },
   {
     title: "ERP",
-    desc: "Keuangan, stok, pembelian, penjualan, dan operasional terhubung dalam satu sistem, sehingga data selalu seragam dan mudah dipantau.",
+    desc: "Kelola keuangan, stok, pembelian, dan penjualan dalam satu sistem terintegrasi.",
     badge: "Satu sistem",
     image: "/images/service-erp.jpg",
     tone: "from-emerald-200 to-emerald-600",
@@ -38,7 +41,7 @@ const services = [
   },
   {
     title: "CRM",
-    desc: "Kelola data pelanggan, prospek, jadwal follow-up, dan riwayat transaksi di satu tempat supaya tidak ada peluang penjualan yang terlewat.",
+    desc: "Pantau pelanggan, prospek, jadwal follow-up, dan riwayat transaksi di satu tempat.",
     badge: "Data pelanggan",
     image: "/images/service-crm.jpg",
     tone: "from-orange-200 to-orange-500",
@@ -46,7 +49,7 @@ const services = [
   },
   {
     title: "Sistem Informasi Lainnya",
-    desc: "Inventori, reservasi, absensi, portal klien, dashboard laporan, dan sistem khusus lain yang dirancang mengikuti alur kerja bisnis Anda.",
+    desc: "Sistem inventori, reservasi, absensi, portal klien, atau kebutuhan khusus sesuai bisnis Anda.",
     badge: "Sesuai kebutuhan",
     image: "/images/service-custom.jpg",
     tone: "from-stone-300 to-stone-600",
@@ -57,87 +60,80 @@ const services = [
 
 <section
   aria-labelledby="services-heading"
-  class="bg-[#fdfbf9] py-16 sm:py-20 lg:py-28"
+  class="relative overflow-hidden bg-[#fdfbf9] py-12 sm:py-16 lg:py-24"
 >
-  <div class="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-    <!-- KIRI -->
-    <header class="lg:sticky lg:top-24">
-      <p class="inline-flex items-center gap-2 rounded-full bg-[#fdeee9] py-1 pl-1 pr-3 text-xs font-medium text-[#222]">
-        <span
-          class="grid size-6 place-items-center rounded-full bg-violet-600 text-white"
-          aria-hidden="true"
-        >
-          <ShieldCheck class="size-3.5" aria-hidden="true" />
-        </span>
-        <span>Layanan Kami</span>
-      </p>
+  <div class="mx-auto grid max-w-7xl items-start gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:px-8">
+    <!-- Narasi pembuka: rata tengah di mobile, rata kiri + sticky di desktop -->
+    <header class="mx-auto max-w-2xl text-center lg:sticky lg:top-24 lg:mx-0 lg:max-w-lg lg:text-left">
+      <Badge label="Layanan Kami">
+        <ShieldCheck class="size-3.5 sm:size-4" aria-hidden="true" />
+      </Badge>
 
-      <h2
-        id="services-heading"
-        class="mt-5 max-w-lg text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-[#111]"
-      >
-        Solusi Digital Lengkap Untuk Naik Ke Level Berikutnya
-      </h2>
+      <div class="mt-4 sm:mt-5">
+        <SectionHeading
+          id="services-heading"
+          title="Solusi Digital untuk Bisnis Anda"
+          description="Kami membangun website dan sistem untuk membuat operasional bisnis Anda lebih mudah dan efisien."
+        />
+      </div>
 
-      <p class="mt-6 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
-        Kami tidak berhenti di website. Kami juga membangun sistem yang
-        merapikan operasional bisnis Anda, dari automation, ERP, dan CRM hingga
-        sistem informasi sesuai kebutuhan.
-      </p>
-
-      <a
-        href="/kontak"
-        class="mt-8 inline-flex items-center gap-3 rounded-full bg-primary-gradient py-3.5 pl-6 pr-4 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(109,40,217,.6)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
-      >
-        <span>Konsultasi Kebutuhan Anda</span>
-        <ArrowRight class="size-4" aria-hidden="true" />
-      </a>
+      <nav aria-label="Konsultasi layanan" class="mt-6 sm:mt-8">
+        <Button href={whatsappUrl} label="Konsultasi Kebutuhan Anda" />
+      </nav>
     </header>
 
-    <!-- KANAN: Accordion -->
-    <div class="border-t border-[#e9e1dc]">
+    <!-- Daftar layanan: accordion -->
+    <div
+      role="group"
+      aria-label="Daftar layanan"
+      class="border-t border-[#e9e1dc]"
+    >
       {services.map((s, i) => {
         const ServiceIcon = s.icon;
         return (
-        <details
-          name="layanan"
-          open={i === 0}
-          class="group border-b border-[#e9e1dc] transition-colors open:border-violet-300"
-        >
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[#111] transition-colors marker:content-none hover:text-violet-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 group-open:text-violet-600 [&::-webkit-details-marker]:hidden sm:py-6">
-            <h3 class="text-2xl font-medium leading-tight tracking-tight sm:text-[28px]">
-              {s.title}
-            </h3>
-            <ChevronDown class="size-5 shrink-0 -rotate-90 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
-          </summary>
-
-          <div class="flex flex-col gap-5 pb-6 sm:flex-row sm:items-center sm:gap-6">
-            <p class="max-w-sm text-sm leading-relaxed text-slate-600 sm:flex-1">
-              {s.desc}
-            </p>
-
-            <figure
-              class={`relative m-0 h-36 w-full shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br ${s.tone} sm:h-32 sm:w-[190px]`}
-            >
-              <span
+          <details
+            name="layanan"
+            open={i === 0}
+            class="group border-b border-[#e9e1dc] transition-colors open:border-violet-300"
+          >
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[#111] transition-colors marker:content-none hover:text-violet-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 group-open:text-violet-600 sm:py-5 [&::-webkit-details-marker]:hidden">
+              <h3 class="text-lg font-semibold leading-snug tracking-tight sm:text-xl lg:text-2xl">
+                {s.title}
+              </h3>
+              <ChevronDown
+                class="size-5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
                 aria-hidden="true"
-                class="absolute inset-0 grid place-items-center text-white/80"
-              >
-                <ServiceIcon class="size-10" aria-hidden="true" />
-              </span>
-              <img
-                src={s.image}
-                alt=""
-                loading="lazy"
-                class="absolute inset-0 size-full object-cover"
-                onerror="this.remove()"
               />
-              <figcaption class="absolute bottom-2 right-2 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-slate-800 shadow-md">
-                {s.badge}
-              </figcaption>
-            </figure>
-          </div>
-        </details>
+            </summary>
+
+            <div class="flex flex-col gap-4 pb-5 sm:flex-row sm:items-center sm:gap-6 sm:pb-6">
+              <p class="text-sm leading-relaxed text-slate-600 sm:flex-1 sm:text-base">
+                {s.desc}
+              </p>
+
+              <figure
+                class={`relative m-0 aspect-video w-full shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br ${s.tone} sm:aspect-auto sm:h-36 sm:w-48 md:w-56`}
+              >
+                <span
+                  aria-hidden="true"
+                  class="absolute inset-0 grid place-items-center text-white/80"
+                >
+                  <ServiceIcon class="size-10 sm:size-12" aria-hidden="true" />
+                </span>
+                <img
+                  src={s.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  class="absolute inset-0 size-full object-cover"
+                  onerror="this.remove()"
+                />
+                <figcaption class="absolute bottom-2 right-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-800 shadow-md">
+                  {s.badge}
+                </figcaption>
+              </figure>
+            </div>
+          </details>
         );
       })}
     </div>

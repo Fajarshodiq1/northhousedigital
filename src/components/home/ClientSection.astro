@@ -1,38 +1,43 @@
 ---
 import { Image } from "astro:assets";
 import logoSika from "../../assets/clients/logo-sika.png";
-import LogoTrilogi from "../../assets/clients/logo-trilogi.png";
+import logoTrilogi from "../../assets/clients/logo-trilogi.png";
+
 const clients = [
   { name: "PT Sika Group", logo: logoSika },
-  { name: "Universitas Trilogi", logo: LogoTrilogi },
+  { name: "Universitas Trilogi", logo: logoTrilogi },
   { name: "Salut Mustika Blora", logo: logoSika },
   { name: "Salut Mutiara Hati", logo: logoSika },
   { name: "PT Cipta Abdi Negara", logo: logoSika },
 ];
 ---
 
-<footer
+<section
   aria-label="Klien yang memercayai kami"
-  class="marquee-wrapper mx-auto max-w-6xl overflow-hidden px-5 pb-10 pt-6 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] sm:px-6 sm:pb-12 sm:pt-8"
+  class="marquee-wrapper mx-auto max-w-6xl overflow-hidden px-4 pb-10 pt-6 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] sm:px-6 sm:pb-12 sm:pt-8 sm:[mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
 >
-  <div class="marquee-track flex w-max gap-5 sm:gap-6">
+  <!-- Tanpa gap di track: jarak antar daftar diberikan lewat padding pada tiap <ul>
+       supaya lebar kedua daftar identik dan translateX(-50%) loop-nya mulus. -->
+  <div class="marquee-track flex w-max">
     {[0, 1].map((dupIndex) => (
       <ul
         aria-hidden={dupIndex === 1 ? "true" : undefined}
-        class="flex shrink-0 items-center gap-5 sm:gap-6"
+        class="flex shrink-0 items-center gap-3 pr-3 sm:gap-6 sm:pr-6"
       >
         {clients.map((client) => (
           <li class="shrink-0">
-            <article class="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white px-6 py-4 text-slate-800 shadow-[0_6px_20px_-10px_rgba(15,23,42,.12)] transition hover:border-violet-200 hover:shadow-md sm:px-7 sm:py-5">
-              <div class="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl p-2">
+            <article class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 text-slate-800 shadow-[0_6px_20px_-10px_rgba(15,23,42,.12)] sm:gap-4 sm:px-7 sm:py-5">
+              <div class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg p-1 sm:size-14 sm:rounded-xl sm:p-2">
                 <Image
                   src={client.logo}
-                  alt={`Logo ${client.name}`}
+                  alt={dupIndex === 1 ? "" : `Logo ${client.name}`}
+                  width={112}
+                  height={112}
                   loading="lazy"
                   class="size-full object-contain"
                 />
               </div>
-              <span class="whitespace-nowrap text-base font-semibold tracking-tight text-slate-800 sm:text-lg">
+              <span class="whitespace-nowrap text-sm font-semibold tracking-tight text-slate-800 sm:text-base lg:text-lg">
                 {client.name}
               </span>
             </article>
@@ -41,29 +46,38 @@ const clients = [
       </ul>
     ))}
   </div>
-</footer>
+</section>
 
 <style>
   @keyframes marquee-scroll {
-    0% {
+    from {
       transform: translateX(0);
     }
-    100% {
+    to {
       transform: translateX(-50%);
     }
   }
 
   .marquee-track {
-    animation: marquee-scroll 22s linear infinite;
+    animation: marquee-scroll 28s linear infinite;
+    will-change: transform;
   }
 
-  .marquee-wrapper:hover .marquee-track {
+  .marquee-wrapper:hover .marquee-track,
+  .marquee-wrapper:focus-within .marquee-track {
     animation-play-state: paused;
   }
 
+  /* Reduced motion: matikan animasi, sembunyikan duplikat, dan izinkan geser manual */
   @media (prefers-reduced-motion: reduce) {
+    .marquee-wrapper {
+      overflow-x: auto;
+    }
     .marquee-track {
       animation: none;
+    }
+    .marquee-track ul[aria-hidden="true"] {
+      display: none;
     }
   }
 </style>

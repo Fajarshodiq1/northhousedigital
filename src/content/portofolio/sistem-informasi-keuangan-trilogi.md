@@ -6,6 +6,16 @@ category: "ERP & CRM"
 year: "2026"
 image: "/images/trilogi.png"
 imageAlt: "Tampilan dashboard Sistem Keuangan Internal Universitas Trilogi"
+gallery:
+  - src: "/images/group-portofolio/trilogi/2.png"
+    alt: "Tampilan Dashboard Keuangan"
+    caption: "Tampilan Dashboard Keuangan"
+  - src: "/images/group-portofolio/trilogi/3.png"
+    alt: "Halaman Form Keuangan"
+    caption: "Halaman Form Keuangan"
+  - src: "/images/group-portofolio/trilogi/4.png"
+    alt: "Fitur Utama"
+    caption: "Fitur Utama"
 tone: "from-violet-200 to-violet-600"
 ---
 
